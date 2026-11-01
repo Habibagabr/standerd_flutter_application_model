@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+
+import '../../features/auth/ui/screens/login_screen.dart';
+import '../../features/auth/ui/screens/signup_screen.dart';
+import '../../features/home/ui/screens/home_screen.dart';
+import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+import '../cache/cache_helper.dart';
+import 'app_routes.dart';
+import 'slide_page_route.dart';
+
+abstract final class AppRouter {
+  /// The first screen, from what was saved on earlier launches:
+  /// onboarding on the very first launch, home when already logged in,
+  /// login otherwise.
+  static String get initialRoute {
+    if (!CacheHelper.getIsOnboardingSeen()) return AppRoutes.onboarding;
+    if (CacheHelper.getIsLoggedIn()) return AppRoutes.home;
+    return AppRoutes.login;
+  }
+
+  /// Opens only [initialRoute]. Flutter's default would also stack '/'
+  /// (home) under any other first route.
+  static List<Route<dynamic>> onGenerateInitialRoutes(String initialRoute) => [
+    onGenerateRoute(RouteSettings(name: initialRoute)),
+  ];
+
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    final WidgetBuilder builder = switch (settings.name) {
+      AppRoutes.onboarding => (_) => const OnboardingScreen(),
+      AppRoutes.login => (_) => const LoginScreen(),
+      AppRoutes.signup => (_) => const SignupScreen(),
+      _ => (_) => const HomeScreen(),
+    };
+    return SlidePageRoute(builder: builder, settings: settings);
+  }
+}

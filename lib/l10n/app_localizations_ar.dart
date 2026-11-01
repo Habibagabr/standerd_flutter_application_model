@@ -1,0 +1,195 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'تطبيق فلاتر';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get signup => 'إنشاء حساب';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get noAccountSignup => 'ليس لديك حساب؟ أنشئ حساباً';
+
+  @override
+  String get haveAccountLogin => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get darkMode => 'الوضع الداكن';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get onboardingTitle1 => 'مرحباً بك';
+
+  @override
+  String get onboardingBody1 => 'كل ما تحتاجه في تطبيق واحد بسيط.';
+
+  @override
+  String get onboardingTitle2 => 'ابقَ منظماً';
+
+  @override
+  String get onboardingBody2 => 'تابع أعمالك واعثر عليها في ثوانٍ.';
+
+  @override
+  String get onboardingTitle3 => 'تلقَّ الإشعارات';
+
+  @override
+  String get onboardingBody3 => 'احصل على التحديثات فور حدوث أي تغيير.';
+
+  @override
+  String get country => 'الدولة';
+
+  @override
+  String get typeToSearch => 'اكتب للبحث';
+
+  @override
+  String get openShortSheet => 'فتح نافذة قصيرة';
+
+  @override
+  String get openLongSheet => 'فتح نافذة طويلة';
+
+  @override
+  String get shortSheetBody =>
+      'هذه النافذة بطول محتواها فقط. اضغط خارجها أو اسحبها لأسفل لإغلاقها.';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get success => 'تم بنجاح';
+
+  @override
+  String get error => 'خطأ';
+
+  @override
+  String get warning => 'تنبيه';
+
+  @override
+  String get info => 'معلومة';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get loading => 'جارٍ التحميل...';
+
+  @override
+  String get emptyTitle => 'لا يوجد شيء بعد';
+
+  @override
+  String get emptyMessage => 'لا توجد بيانات لعرضها الآن.';
+
+  @override
+  String get noResultsTitle => 'لا توجد نتائج';
+
+  @override
+  String get noResultsMessage => 'لا شيء يطابق بحثك. جرّب كلمات أخرى.';
+
+  @override
+  String get networkErrorTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get networkErrorMessage => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get serverErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get serverErrorMessage => 'تعذّر تحميل هذا المحتوى. حاول مرة أخرى.';
+
+  @override
+  String get timeoutTitle => 'استغرق الأمر وقتاً طويلاً';
+
+  @override
+  String get timeoutMessage =>
+      'لم يستجب الخادم في الوقت المحدد. حاول مرة أخرى.';
+
+  @override
+  String get unauthorizedTitle => 'انتهت الجلسة';
+
+  @override
+  String get unauthorizedMessage => 'سجّل الدخول مرة أخرى للمتابعة.';
+
+  @override
+  String get showSuccess => 'عرض رسالة نجاح';
+
+  @override
+  String get showError => 'عرض رسالة خطأ';
+
+  @override
+  String get demoSuccessMessage => 'تم حفظ تغييراتك.';
+
+  @override
+  String get demoErrorMessage => 'تعذّر حفظ تغييراتك.';
+
+  @override
+  String get openDialog => 'فتح نافذة منبثقة';
+
+  @override
+  String get dialogTitle => 'حفظ التغييرات؟';
+
+  @override
+  String get dialogBody => 'سيتم حفظ تغييراتك في حسابك.';
+
+  @override
+  String get screenStates => 'حالات الشاشة';
+
+  @override
+  String get loadMoreFailed => 'تعذّر تحميل المزيد.';
+
+  @override
+  String get paginatedList => 'قائمة بصفحات (اسحب لأسفل للتحديث)';
+
+  @override
+  String itemNumber(int number) {
+    return 'عنصر $number';
+  }
+}
