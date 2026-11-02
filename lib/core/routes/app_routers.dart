@@ -4,17 +4,23 @@ import '../../features/auth/ui/screens/login_screen.dart';
 import '../../features/auth/ui/screens/signup_screen.dart';
 import '../../features/home/ui/screens/home_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+import '../../features/auth/cubit/auth_cubit.dart';
 import '../cache/cache_helper.dart';
+import '../di/injection.dart';
 import 'app_routes.dart';
 import 'slide_page_route.dart';
 
 abstract final class AppRouter {
+  /// Lets code without a BuildContext (the auth listener) navigate.
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+
   /// The first screen, from what was saved on earlier launches:
   /// onboarding on the very first launch, home when already logged in,
   /// login otherwise.
   static String get initialRoute {
     if (!CacheHelper.getIsOnboardingSeen()) return AppRoutes.onboarding;
-    if (CacheHelper.getIsLoggedIn()) return AppRoutes.home;
+    if (getIt<AuthCubit>().isLoggedIn) return AppRoutes.home;
     return AppRoutes.login;
   }
 

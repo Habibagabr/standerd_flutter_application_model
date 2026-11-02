@@ -8,3 +8,4 @@ export 'states/app_state_builder.dart';
 export 'states/app_state_type.dart';
 export 'states/app_state_view.dart';
 export 'app_list.dart';
+export 'connectivity_banner.dart';

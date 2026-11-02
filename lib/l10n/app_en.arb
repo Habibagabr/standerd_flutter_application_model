@@ -12,6 +12,20 @@
   "language": "Language",
   "darkMode": "Dark mode",
   "logout": "Logout",
+  "helloUser": "Hello, {name}",
+  "@helloUser": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "userRole": "Role: {role}",
+  "@userRole": {
+    "placeholders": {
+      "role": {"type": "String"}
+    }
+  },
+  "adminPanel": "Admin panel",
+  "adminPanelBody": "Only admins can see this card.",
   "skip": "Skip",
   "next": "Next",
   "getStarted": "Get started",
@@ -58,6 +72,29 @@
   "dialogBody": "Your changes will be saved to your account.",
   "screenStates": "Screen states",
   "loadMoreFailed": "Could not load more.",
+  "fieldRequired": "This field is required.",
+  "errorNoInternet": "No internet connection. Check your connection and try again.",
+  "errorTimeout": "The server is taking too long to respond. Please try again.",
+  "errorBadCertificate": "The connection is not secure. Please try again later.",
+  "errorCancelled": "The request was cancelled.",
+  "errorBadRequest": "The request was not valid. Please check your data.",
+  "errorUnauthorized": "Your session has ended. Please log in again.",
+  "errorInvalidCredentials": "Wrong email or password.",
+  "errorForbidden": "You do not have permission to do this.",
+  "errorNotFound": "What you are looking for was not found.",
+  "errorConflict": "This already exists.",
+  "errorValidation": "Some of the data you entered is not valid.",
+  "errorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "errorServer": "Something went wrong on the server. Please try again later.",
+  "errorServiceUnavailable": "The service is temporarily unavailable. Please try again later.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "invalidEmail": "Enter a valid email address.",
+  "passwordTooShort": "Password must be at least {min} characters.",
+  "@passwordTooShort": {
+    "placeholders": {
+      "min": {"type": "int"}
+    }
+  },
   "paginatedList": "Paginated list (pull down to refresh)",
   "itemNumber": "Item {number}",
   "@itemNumber": {

@@ -46,6 +46,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Logout';
 
   @override
+  String helloUser(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String userRole(String role) {
+    return 'Role: $role';
+  }
+
+  @override
+  String get adminPanel => 'Admin panel';
+
+  @override
+  String get adminPanelBody => 'Only admins can see this card.';
+
+  @override
   String get skip => 'Skip';
 
   @override
@@ -187,6 +203,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadMoreFailed => 'Could not load more.';
+
+  @override
+  String get fieldRequired => 'This field is required.';
+
+  @override
+  String get errorNoInternet =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get errorTimeout =>
+      'The server is taking too long to respond. Please try again.';
+
+  @override
+  String get errorBadCertificate =>
+      'The connection is not secure. Please try again later.';
+
+  @override
+  String get errorCancelled => 'The request was cancelled.';
+
+  @override
+  String get errorBadRequest =>
+      'The request was not valid. Please check your data.';
+
+  @override
+  String get errorUnauthorized =>
+      'Your session has ended. Please log in again.';
+
+  @override
+  String get errorInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get errorForbidden => 'You do not have permission to do this.';
+
+  @override
+  String get errorNotFound => 'What you are looking for was not found.';
+
+  @override
+  String get errorConflict => 'This already exists.';
+
+  @override
+  String get errorValidation => 'Some of the data you entered is not valid.';
+
+  @override
+  String get errorTooManyRequests =>
+      'Too many attempts. Please wait a moment and try again.';
+
+  @override
+  String get errorServer =>
+      'Something went wrong on the server. Please try again later.';
+
+  @override
+  String get errorServiceUnavailable =>
+      'The service is temporarily unavailable. Please try again later.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String passwordTooShort(int min) {
+    return 'Password must be at least $min characters.';
+  }
 
   @override
   String get paginatedList => 'Paginated list (pull down to refresh)';

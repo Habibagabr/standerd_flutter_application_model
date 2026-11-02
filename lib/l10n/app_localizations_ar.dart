@@ -46,6 +46,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout => 'تسجيل الخروج';
 
   @override
+  String helloUser(String name) {
+    return 'مرحباً، $name';
+  }
+
+  @override
+  String userRole(String role) {
+    return 'الدور: $role';
+  }
+
+  @override
+  String get adminPanel => 'لوحة المسؤول';
+
+  @override
+  String get adminPanelBody => 'هذه البطاقة تظهر للمسؤولين فقط.';
+
+  @override
   String get skip => 'تخطي';
 
   @override
@@ -184,6 +200,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loadMoreFailed => 'تعذّر تحميل المزيد.';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get errorNoInternet =>
+      'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get errorTimeout => 'الخادم يستغرق وقتاً طويلاً للرد. حاول مرة أخرى.';
+
+  @override
+  String get errorBadCertificate => 'الاتصال غير آمن. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorCancelled => 'تم إلغاء الطلب.';
+
+  @override
+  String get errorBadRequest => 'الطلب غير صالح. تحقق من بياناتك.';
+
+  @override
+  String get errorUnauthorized => 'انتهت جلستك. سجّل الدخول مرة أخرى.';
+
+  @override
+  String get errorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get errorForbidden => 'ليست لديك صلاحية للقيام بذلك.';
+
+  @override
+  String get errorNotFound => 'لم يتم العثور على ما تبحث عنه.';
+
+  @override
+  String get errorConflict => 'هذا موجود بالفعل.';
+
+  @override
+  String get errorValidation => 'بعض البيانات التي أدخلتها غير صالحة.';
+
+  @override
+  String get errorTooManyRequests =>
+      'محاولات كثيرة جداً. انتظر قليلاً ثم حاول مرة أخرى.';
+
+  @override
+  String get errorServer => 'حدث خطأ في الخادم. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorServiceUnavailable =>
+      'الخدمة غير متاحة مؤقتاً. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get invalidEmail => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String passwordTooShort(int min) {
+    return 'يجب ألا تقل كلمة المرور عن $min أحرف.';
+  }
 
   @override
   String get paginatedList => 'قائمة بصفحات (اسحب لأسفل للتحديث)';

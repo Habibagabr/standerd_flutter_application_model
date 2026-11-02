@@ -4,13 +4,13 @@ abstract final class CacheKeys {
   static const String languageCode = 'language_code';
   static const String isDarkMode = 'is_dark_mode';
   static const String isOnboardingSeen = 'is_onboarding_seen';
-  static const String isLoggedIn = 'is_logged_in';
+  static const String userData = 'user_data';
 
   static const Set<String> allowList = {
     languageCode,
     isDarkMode,
     isOnboardingSeen,
-    isLoggedIn,
+    userData,
   };
 }
 
@@ -42,11 +42,14 @@ abstract final class CacheHelper {
   static Future<void> setOnboardingSeen() =>
       _prefs.setBool(CacheKeys.isOnboardingSeen, true);
 
-  /// Whether the user is logged in.
-  static bool getIsLoggedIn() => _prefs.getBool(CacheKeys.isLoggedIn) ?? false;
+  /// The logged-in user as JSON, or null when logged out. A saved user means
+  /// logged in. AuthRepository turns it into a UserData.
+  static String? getUserData() => _prefs.getString(CacheKeys.userData);
 
-  static Future<void> setIsLoggedIn(bool isLoggedIn) =>
-      _prefs.setBool(CacheKeys.isLoggedIn, isLoggedIn);
+  static Future<void> setUserData(String json) =>
+      _prefs.setString(CacheKeys.userData, json);
+
+  static Future<void> removeUserData() => _prefs.remove(CacheKeys.userData);
 
   /// Removes every saved setting.
   static Future<void> clear() => _prefs.clear();

@@ -1,0 +1,5 @@
+{
+  "environment": "stage",
+  "baseUrl": "https://stage-api.example.com",
+  "tokenStrategy": "accessRefresh"
+}
