@@ -268,4 +268,125 @@ class AppLocalizationsAr extends AppLocalizations {
   String itemNumber(int number) {
     return 'عنصر $number';
   }
+
+  @override
+  String get permissionNeededTitle => 'مطلوب إذن';
+
+  @override
+  String get permissionContinue => 'متابعة';
+
+  @override
+  String get notNow => 'ليس الآن';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String permissionBlockedBody(String reason) {
+    return '$reason\n\nهذا الإذن مُعطّل. افتح الإعدادات واسمح به للمتابعة.';
+  }
+
+  @override
+  String get cameraPermissionReason =>
+      'تُستخدم الكاميرا لالتقاط الصور التي ترفعها.';
+
+  @override
+  String get locationPermissionReason => 'يُستخدم موقعك لتتبّع رحلاتك.';
+
+  @override
+  String get backgroundLocationPermissionReason =>
+      'لمواصلة التتبّع عند إغلاق التطبيق، اختر \"السماح طوال الوقت\" في الشاشة التالية.';
+
+  @override
+  String get notificationPermissionReason =>
+      'يظهر إشعار أثناء تشغيل التتبّع حتى تكون على علم دائماً.';
+
+  @override
+  String get batteryOptimizationReason =>
+      'بعض الهواتف توقف التتبّع لتوفير البطارية. اسمح للتطبيق بالعمل دون قيود البطارية ليستمر التتبّع.';
+
+  @override
+  String get locationServiceOffTitle => 'الموقع مُغلق';
+
+  @override
+  String get locationServiceOffBody => 'شغّل موقع الهاتف (GPS) لبدء التتبّع.';
+
+  @override
+  String get locationTracking => 'تتبّع الموقع';
+
+  @override
+  String get trackingOn => 'التتبّع يعمل';
+
+  @override
+  String get trackingOff => 'التتبّع متوقف';
+
+  @override
+  String get trackingStartFailed => 'تعذّر بدء التتبّع. حاول مرة أخرى.';
+
+  @override
+  String lastLocation(String latitude, String longitude) {
+    return 'آخر موقع: $latitude، $longitude';
+  }
+
+  @override
+  String get trackingNotificationTitle => 'جارٍ تتبّع موقعك';
+
+  @override
+  String get trackingNotificationText =>
+      'تتم مشاركة موقعك أثناء تشغيل التتبّع.';
+
+  @override
+  String get uploads => 'الملفات المرفوعة';
+
+  @override
+  String get uploadFile => 'رفع ملف';
+
+  @override
+  String get takePhotoAndUpload => 'التقاط صورة ورفعها';
+
+  @override
+  String uploadProgress(int percent, String sent, String total) {
+    return '$percent٪ · $sent من $total';
+  }
+
+  @override
+  String get uploadCompleted => 'تم الرفع';
+
+  @override
+  String get uploadFailed => 'فشل الرفع';
+
+  @override
+  String get uploadCancelled => 'تم إلغاء الرفع';
+
+  @override
+  String get uploadInterrupted => 'لم يكتمل: غادرت التطبيق قبل انتهاء الرفع.';
+
+  @override
+  String get uploadInterruptedTitle => 'لم يكتمل الرفع';
+
+  @override
+  String uploadInterruptedMessage(String name) {
+    return 'لم يتم رفع $name لأنك غادرت التطبيق. اضغط إعادة المحاولة لرفعه مرة أخرى.';
+  }
+
+  @override
+  String uploadsInterruptedMessage(int count) {
+    return 'لم يتم رفع $count ملفات لأنك غادرت التطبيق. اضغط إعادة المحاولة لرفعها مرة أخرى.';
+  }
+
+  @override
+  String get uploadPickAgain => 'اختر الملف مرة أخرى لرفعه.';
+
+  @override
+  String get uploadStalled =>
+      'توقف الرفع عن التقدّم. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get dismiss => 'إخفاء';
+
+  @override
+  String get cancelUpload => 'إلغاء الرفع';
+
+  @override
+  String get noUploads => 'لا توجد ملفات مرفوعة بعد.';
 }

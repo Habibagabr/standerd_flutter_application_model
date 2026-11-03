@@ -589,6 +589,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item {number}'**
   String itemNumber(int number);
+
+  /// No description provided for @permissionNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission needed'**
+  String get permissionNeededTitle;
+
+  /// No description provided for @permissionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permissionContinue;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @permissionBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}\n\nThis permission is turned off. Open Settings and allow it to continue.'**
+  String permissionBlockedBody(String reason);
+
+  /// No description provided for @cameraPermissionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is used to take the photos you upload.'**
+  String get cameraPermissionReason;
+
+  /// No description provided for @locationPermissionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is used to track your trips.'**
+  String get locationPermissionReason;
+
+  /// No description provided for @backgroundLocationPermissionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep tracking when the app is closed, choose \"Allow all the time\" on the next screen.'**
+  String get backgroundLocationPermissionReason;
+
+  /// No description provided for @notificationPermissionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification shows while tracking is on, so you always know.'**
+  String get notificationPermissionReason;
+
+  /// No description provided for @batteryOptimizationReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones stop tracking to save battery. Allow the app to run without battery restrictions so tracking keeps working.'**
+  String get batteryOptimizationReason;
+
+  /// No description provided for @locationServiceOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off'**
+  String get locationServiceOffTitle;
+
+  /// No description provided for @locationServiceOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your phone location (GPS) to start tracking.'**
+  String get locationServiceOffBody;
+
+  /// No description provided for @locationTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Location tracking'**
+  String get locationTracking;
+
+  /// No description provided for @trackingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking is on'**
+  String get trackingOn;
+
+  /// No description provided for @trackingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking is off'**
+  String get trackingOff;
+
+  /// No description provided for @trackingStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking could not start. Try again.'**
+  String get trackingStartFailed;
+
+  /// No description provided for @lastLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last location: {latitude}, {longitude}'**
+  String lastLocation(String latitude, String longitude);
+
+  /// No description provided for @trackingNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking your location'**
+  String get trackingNotificationTitle;
+
+  /// No description provided for @trackingNotificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is shared while tracking is on.'**
+  String get trackingNotificationText;
+
+  /// No description provided for @uploads.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads'**
+  String get uploads;
+
+  /// No description provided for @uploadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a file'**
+  String get uploadFile;
+
+  /// No description provided for @takePhotoAndUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo and upload'**
+  String get takePhotoAndUpload;
+
+  /// No description provided for @uploadProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% · {sent} of {total}'**
+  String uploadProgress(int percent, String sent, String total);
+
+  /// No description provided for @uploadCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get uploadCompleted;
+
+  /// No description provided for @uploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get uploadFailed;
+
+  /// No description provided for @uploadCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload cancelled'**
+  String get uploadCancelled;
+
+  /// No description provided for @uploadInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed: you left the app before it finished.'**
+  String get uploadInterrupted;
+
+  /// No description provided for @uploadInterruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload not completed'**
+  String get uploadInterruptedTitle;
+
+  /// No description provided for @uploadInterruptedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was not uploaded because you left the app. Tap Retry to upload it again.'**
+  String uploadInterruptedMessage(String name);
+
+  /// No description provided for @uploadsInterruptedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files were not uploaded because you left the app. Tap Retry to upload them again.'**
+  String uploadsInterruptedMessage(int count);
+
+  /// No description provided for @uploadPickAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the file again to upload it.'**
+  String get uploadPickAgain;
+
+  /// No description provided for @uploadStalled.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload stopped making progress. Check your connection and try again.'**
+  String get uploadStalled;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @cancelUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel upload'**
+  String get cancelUpload;
+
+  /// No description provided for @noUploads.
+  ///
+  /// In en, this message translates to:
+  /// **'No uploads yet.'**
+  String get noUploads;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+import 'firebase_config.dart';
+
+export 'firebase_config.dart';
+
 /// Which server set the build talks to.
 enum AppEnvironment { dev, stage, prod }
 
@@ -18,6 +22,7 @@ class EnvConfig {
     required this.environment,
     required this.baseUrl,
     required this.tokenStrategy,
+    this.firebase = FirebaseConfig.disabled,
   });
 
   factory EnvConfig.fromEnvironment() => EnvConfig.fromValues(
@@ -33,6 +38,7 @@ class EnvConfig {
       'tokenStrategy',
       defaultValue: 'single',
     ),
+    firebase: FirebaseConfig.fromEnvironment(),
   );
 
   /// Builds a config from the raw JSON strings.
@@ -40,10 +46,12 @@ class EnvConfig {
     required String environment,
     required String baseUrl,
     required String tokenStrategy,
+    FirebaseConfig firebase = FirebaseConfig.disabled,
   }) => EnvConfig(
     environment: _parse(AppEnvironment.values, 'environment', environment),
     baseUrl: _parseUrl(baseUrl),
     tokenStrategy: _parse(TokenStrategy.values, 'tokenStrategy', tokenStrategy),
+    firebase: firebase,
   );
 
   final AppEnvironment environment;
@@ -53,6 +61,9 @@ class EnvConfig {
   final String baseUrl;
 
   final TokenStrategy tokenStrategy;
+
+  /// Whether Firebase, push notifications and crash reporting are on.
+  final FirebaseConfig firebase;
 
   bool get isDev => environment == AppEnvironment.dev;
 
@@ -86,12 +97,14 @@ class EnvConfig {
       other is EnvConfig &&
       other.environment == environment &&
       other.baseUrl == baseUrl &&
-      other.tokenStrategy == tokenStrategy;
+      other.tokenStrategy == tokenStrategy &&
+      other.firebase == firebase;
 
   @override
-  int get hashCode => Object.hash(environment, baseUrl, tokenStrategy);
+  int get hashCode =>
+      Object.hash(environment, baseUrl, tokenStrategy, firebase);
 
   @override
   String toString() =>
-      'EnvConfig(${environment.name}, $baseUrl, tokenStrategy: ${tokenStrategy.name})';
+      'EnvConfig(${environment.name}, $baseUrl, tokenStrategy: ${tokenStrategy.name}, $firebase)';
 }

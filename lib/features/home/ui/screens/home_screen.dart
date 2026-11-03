@@ -8,6 +8,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/app_segmented_tile_btn.dart';
 import '../../../../core/widgets/app_switch.dart';
 import '../../../auth/cubit/auth_cubit.dart';
+import '../widgets/capabilities_demo.dart';
 import '../widgets/core_widgets_demo.dart';
 import '../widgets/user_header.dart';
 import '../widgets/paginated_list_demo.dart';
@@ -49,6 +50,8 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+          AppGaps.verticalLg,
+          const CapabilitiesDemo(),
           AppGaps.verticalLg,
           const CoreWidgetsDemo(),
           AppGaps.verticalLg,

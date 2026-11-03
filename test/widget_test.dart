@@ -6,8 +6,10 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import 'package:standerd_flutter_application_model/core/cache/cache_helper.dart';
 import 'package:standerd_flutter_application_model/core/di/injection.dart';
+import 'package:standerd_flutter_application_model/core/widgets/app_switch.dart';
 import 'package:standerd_flutter_application_model/main.dart';
 
+import 'helpers/fake_capabilities.dart';
 import 'helpers/fake_connectivity.dart';
 import 'helpers/test_users.dart';
 
@@ -23,6 +25,7 @@ Future<void> launch(
   await getIt.reset();
   await setupDependencies();
   useFakeConnectivity();
+  useFakeCapabilities();
   await tester.pumpWidget(const MyApp());
   await tester.pumpAndSettle();
 }
@@ -167,7 +170,12 @@ void main() {
     );
     expect(CacheHelper.getLanguageCode(), 'ar');
 
-    await tester.tap(find.byType(Switch));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppSwitch),
+        matching: find.byType(Switch),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(
       Theme.of(tester.element(find.byType(AppBar))).brightness,

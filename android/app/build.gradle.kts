@@ -1,12 +1,16 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.firebase.crashlytics")
 }
 
 android {
     namespace = "com.example.standerd_flutter_application_model"
-    compileSdk = flutter.compileSdkVersion
+    // 37: permission_handler (app_permissions) is built against it.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -34,6 +38,10 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // The Firebase keys come from config/<env>.json, not
+            // google-services.json, so there is nothing to upload R8
+            // mapping files to. Dart stack traces do not need them.
+            configure<CrashlyticsExtension> { mappingFileUploadEnabled = false }
         }
     }
 }

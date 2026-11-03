@@ -15,13 +15,17 @@
   "helloUser": "Hello, {name}",
   "@helloUser": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "userRole": "Role: {role}",
   "@userRole": {
     "placeholders": {
-      "role": {"type": "String"}
+      "role": {
+        "type": "String"
+      }
     }
   },
   "adminPanel": "Admin panel",
@@ -92,14 +96,97 @@
   "passwordTooShort": "Password must be at least {min} characters.",
   "@passwordTooShort": {
     "placeholders": {
-      "min": {"type": "int"}
+      "min": {
+        "type": "int"
+      }
     }
   },
   "paginatedList": "Paginated list (pull down to refresh)",
   "itemNumber": "Item {number}",
   "@itemNumber": {
     "placeholders": {
-      "number": {"type": "int"}
+      "number": {
+        "type": "int"
+      }
     }
-  }
+  },
+  "permissionNeededTitle": "Permission needed",
+  "permissionContinue": "Continue",
+  "notNow": "Not now",
+  "openSettings": "Open settings",
+  "permissionBlockedBody": "{reason}\n\nThis permission is turned off. Open Settings and allow it to continue.",
+  "@permissionBlockedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraPermissionReason": "The camera is used to take the photos you upload.",
+  "locationPermissionReason": "Your location is used to track your trips.",
+  "backgroundLocationPermissionReason": "To keep tracking when the app is closed, choose \"Allow all the time\" on the next screen.",
+  "notificationPermissionReason": "A notification shows while tracking is on, so you always know.",
+  "batteryOptimizationReason": "Some phones stop tracking to save battery. Allow the app to run without battery restrictions so tracking keeps working.",
+  "locationServiceOffTitle": "Location is off",
+  "locationServiceOffBody": "Turn on your phone location (GPS) to start tracking.",
+  "locationTracking": "Location tracking",
+  "trackingOn": "Tracking is on",
+  "trackingOff": "Tracking is off",
+  "trackingStartFailed": "Tracking could not start. Try again.",
+  "lastLocation": "Last location: {latitude}, {longitude}",
+  "@lastLocation": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingNotificationTitle": "Tracking your location",
+  "trackingNotificationText": "Your location is shared while tracking is on.",
+  "uploads": "Uploads",
+  "uploadFile": "Upload a file",
+  "takePhotoAndUpload": "Take a photo and upload",
+  "uploadProgress": "{percent}% · {sent} of {total}",
+  "@uploadProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "sent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadCompleted": "Uploaded",
+  "uploadFailed": "Upload failed",
+  "uploadCancelled": "Upload cancelled",
+  "uploadInterrupted": "Not completed: you left the app before it finished.",
+  "uploadInterruptedTitle": "Upload not completed",
+  "uploadInterruptedMessage": "{name} was not uploaded because you left the app. Tap Retry to upload it again.",
+  "@uploadInterruptedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadsInterruptedMessage": "{count} files were not uploaded because you left the app. Tap Retry to upload them again.",
+  "@uploadsInterruptedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadPickAgain": "Pick the file again to upload it.",
+  "uploadStalled": "The upload stopped making progress. Check your connection and try again.",
+  "dismiss": "Dismiss",
+  "cancelUpload": "Cancel upload",
+  "noUploads": "No uploads yet."
 }

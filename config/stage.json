@@ -1,5 +1,18 @@
 {
   "environment": "stage",
   "baseUrl": "https://stage-api.example.com",
-  "tokenStrategy": "accessRefresh"
+  "tokenStrategy": "accessRefresh",
+
+  "firebaseEnabled": false,
+  "pushNotificationsEnabled": false,
+  "crashReportingEnabled": false,
+
+  "firebaseProjectId": "",
+  "firebaseMessagingSenderId": "",
+  "firebaseStorageBucket": "",
+  "firebaseAndroidApiKey": "",
+  "firebaseAndroidAppId": "",
+  "firebaseIosApiKey": "",
+  "firebaseIosAppId": "",
+  "firebaseIosBundleId": ""
 }
