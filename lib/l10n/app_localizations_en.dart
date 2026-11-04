@@ -348,7 +348,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uploads => 'Uploads';
 
   @override
-  String get uploadFile => 'Upload a file';
+  String get uploadFile => 'Upload files';
+
+  @override
+  String get uploadWaiting => 'Waiting to upload';
 
   @override
   String get takePhotoAndUpload => 'Take a photo and upload';
@@ -399,4 +402,296 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noUploads => 'No uploads yet.';
+
+  @override
+  String get viewPhoto => 'View photo';
+
+  @override
+  String get rotateLeft => 'Rotate left';
+
+  @override
+  String get rotateRight => 'Rotate right';
+
+  @override
+  String imageCounter(int index, int count) {
+    return '$index of $count';
+  }
+
+  @override
+  String get emailOrPhone => 'Email or phone number';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get countryCode => 'Country code';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number.';
+
+  @override
+  String get invalidEmailOrPhone => 'Enter a valid email or phone number.';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get passwordsDontMatch => 'The passwords do not match.';
+
+  @override
+  String get otpTitle => 'Enter the code';
+
+  @override
+  String otpSentSms(int length) {
+    return 'We sent a $length-digit code by SMS to';
+  }
+
+  @override
+  String otpSentWhatsApp(int length) {
+    return 'We sent a $length-digit code by WhatsApp to';
+  }
+
+  @override
+  String otpSentEmail(int length) {
+    return 'We sent a $length-digit code by email to';
+  }
+
+  @override
+  String get otpChannelSms => 'SMS';
+
+  @override
+  String get otpChannelWhatsApp => 'WhatsApp';
+
+  @override
+  String get otpChannelEmail => 'Email';
+
+  @override
+  String sendByInstead(String channel) {
+    return 'Send by $channel instead';
+  }
+
+  @override
+  String resendCodeIn(String time) {
+    return 'Resend code in $time';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get otpResent => 'A new code was sent.';
+
+  @override
+  String get otpInvalid =>
+      'The code is wrong or has expired. Check it and try again.';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String demoOtpHint(String code) {
+    return 'Demo code: $code';
+  }
+
+  @override
+  String get forgotPasswordTitle => 'Reset your password';
+
+  @override
+  String get forgotPasswordBody =>
+      'Enter your account\'s email or phone number. We\'ll send you a code.';
+
+  @override
+  String get sendCodeTo => 'We will send a code to:';
+
+  @override
+  String get useAnotherContact => 'Use another email or phone number';
+
+  @override
+  String get useSavedContact => 'Use a saved email or phone number';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get newPasswordTitle => 'Choose a new password';
+
+  @override
+  String get newPasswordBody =>
+      'Your new password must be different from the old one.';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get passwordChanged =>
+      'Your password was changed. Log in with the new one.';
+
+  @override
+  String get biometricLogin => 'Log in with biometrics';
+
+  @override
+  String get biometricSettingTitle => 'Biometric login and app lock';
+
+  @override
+  String get biometricSettingBody =>
+      'Use your fingerprint or face to log in and to open the app.';
+
+  @override
+  String get biometricPromptTitle => 'Confirm it\'s you';
+
+  @override
+  String get appLocked => 'The app is locked';
+
+  @override
+  String get appLockedBody =>
+      'Use your fingerprint or face to continue where you left off.';
+
+  @override
+  String get unlock => 'Unlock';
+
+  @override
+  String get usePasswordInstead => 'Log in with your password instead';
+
+  @override
+  String get biometricChangedTitle => 'Biometrics changed';
+
+  @override
+  String get biometricChangedBody =>
+      'The fingerprints or faces on this phone have changed. For your security, biometric login was turned off. Log in with your password, then turn it on again.';
+
+  @override
+  String get biometricRevoked =>
+      'Biometric login is no longer valid. Log in with your password and turn it on again.';
+
+  @override
+  String get biometricNotEnrolled =>
+      'Set up a fingerprint or face in your phone\'s settings first.';
+
+  @override
+  String get biometricFailed =>
+      'The biometric check did not work. Try again, or use your password.';
+
+  @override
+  String get biometricTurnedOn => 'Biometric login is on.';
+
+  @override
+  String get forgotPasswordLinkBody =>
+      'Enter your account\'s email or phone number. We\'ll send you a link to reset your password.';
+
+  @override
+  String get sendLinkTo => 'We will send a reset link to:';
+
+  @override
+  String get sendLink => 'Send link';
+
+  @override
+  String get usePhoneForCode =>
+      'Codes are sent to phone numbers only. Enter your phone number.';
+
+  @override
+  String get useEmailForCode =>
+      'Codes are sent by email only. Enter your email.';
+
+  @override
+  String get resetLinkSentTitle => 'Check your messages';
+
+  @override
+  String get resetLinkSentBody =>
+      'If an account exists, we sent a link to reset your password to:';
+
+  @override
+  String get backToLogin => 'Back to login';
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: 'a minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: 'an hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'a day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count minutes',
+      one: 'in a minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count hours',
+      one: 'in an hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'in a day',
+    );
+    return '$_temp0';
+  }
 }

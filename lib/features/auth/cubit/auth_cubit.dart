@@ -1,7 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/error/error.dart';
+import '../../../core/network/api/api_result.dart';
+import '../../../core/network/api/cancel_scope.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/models/auth_contact.dart';
 import '../data/models/user_data.dart';
 import '../data/repository/auth_repository.dart';
 import 'auth_state.dart';
@@ -24,23 +27,23 @@ class AuthCubit extends Cubit<AuthState> {
     _ => null,
   };
 
-  Future<void> login({required String email, required String password}) => _run(
-    () => _repository.login(email: email.trim(), password: password),
-    // On login a 401 means wrong credentials, not an expired session.
-    messages: {ApiErrorType.unauthorized: (tr) => tr.errorInvalidCredentials},
-  );
+  /// [identifier] is an email or a phone number.
+  Future<void> login({required String identifier, required String password}) =>
+      _run(
+        () => _repository.login(
+          contact: AuthContact.parse(identifier),
+          password: password,
+          // App-wide cubit: the login outlives any screen.
+          cancelToken: CancelScope.app,
+        ),
+        // On login a 401 means wrong credentials, not an expired session.
+        messages: {
+          ApiErrorType.unauthorized: (tr) => tr.errorInvalidCredentials,
+        },
+      );
 
-  Future<void> signup({
-    required String name,
-    required String email,
-    required String password,
-  }) => _run(
-    () => _repository.signup(
-      name: name.trim(),
-      email: email.trim(),
-      password: password,
-    ),
-  );
+  /// Logged in by another flow, e.g. a verified sign-up code.
+  void loggedIn(UserData user) => emit(Authenticated(user));
 
   Future<void> logout() async {
     emit(const AuthLoading());
@@ -62,19 +65,22 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const Unauthenticated());
   }
 
-  /// Runs a login or signup: loading, then logged in as the returned user,
+  /// Runs a login: loading, then logged in as the returned user,
   /// or a failure.
   Future<void> _run(
-    Future<UserData> Function() request, {
+    Future<ApiResult<UserData>> Function() request, {
     Map<ApiErrorType, String Function(AppLocalizations tr)>? messages,
   }) async {
     if (state is AuthLoading) return;
     emit(const AuthLoading());
-    try {
-      emit(Authenticated(await request()));
-    } catch (error) {
-      // Translated into the app's language from the Dio error / status code.
-      emit(AuthFailure(ErrorHandler.handle(error, messages: messages).message));
+    switch (await request()) {
+      case ApiSuccess(:final data):
+        emit(Authenticated(data));
+      case ApiFailure(:final failure):
+        // Translated into the app's language from the error type.
+        emit(
+          AuthFailure(ErrorHandler.handle(failure, messages: messages).message),
+        );
     }
   }
 }

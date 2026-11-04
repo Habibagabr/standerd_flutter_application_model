@@ -2,10 +2,15 @@ import 'package:app_permissions/app_permissions.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:pinput/pinput.dart';
 
 import '../../capabilities/capabilities.dart';
 import '../../features/auth/cubit/auth_cubit.dart';
+import '../../features/auth/data/models/auth_options.dart';
 import '../../features/auth/data/repository/auth_repository.dart';
+import '../../features/auth/data/sms/smart_auth_sms_retriever.dart';
+import '../../features/biometric/cubit/biometric_cubit.dart';
+import '../../features/biometric/data/biometric_vault.dart';
 import '../cache/cache_helper.dart';
 import '../config/env_config.dart';
 import '../cubits/connectivity_cubit/connectivity_cubit.dart';
@@ -16,8 +21,7 @@ import '../network/network.dart';
 
 final GetIt getIt = GetIt.instance;
 
-Future<void>
-setupDependencies({
+Future<void> setupDependencies({
   EnvConfig? env,
   AppErrorReporter? errorReporter,
 }) async {
@@ -70,14 +74,42 @@ setupDependencies({
     ),
   );
 
+  // Every API call goes through it: safe (never throws), and each call
+  // takes the CancelToken of its screen cubit or CancelScope.app.
+  getIt.registerLazySingleton<ApiClient>(
+    () => ApiClient(getIt<Dio>(), reporter: getIt<AppErrorReporter>()),
+  );
+
   // Repositories
+  // Reads the code from the SMS on the OTP screen (Android).
+  // Which auth screens and OTP channels exist (config/<env>.json). Built
+  // now: an unknown channel id fails at launch.
+  getIt.registerSingleton<AuthOptions>(AuthOptions(getIt<EnvConfig>().auth));
+  getIt.registerFactory<SmsRetriever>(
+    () => SmartAuthSmsRetriever(
+      mode: getIt<AuthOptions>().config.smsAutofill == SmsAutofill.retriever
+          ? SmsAutofillMode.retriever
+          : SmsAutofillMode.userConsent,
+    ),
+  );
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepository(tokenManager: getIt()),
+    () => AuthRepository(tokenManager: getIt(), options: getIt()),
   );
 
   // App-wide cubits
   getIt.registerLazySingleton<MainAppCubit>(MainAppCubit.new);
   getIt.registerLazySingleton<AuthCubit>(() => AuthCubit(getIt()));
+  // Biometric login and the app lock: off unless config/<env>.json says
+  // biometricEnabled.
+  getIt.registerLazySingleton<BiometricVault>(BiometricStorageVault.new);
+  getIt.registerLazySingleton<BiometricCubit>(
+    () => BiometricCubit(
+      config: getIt<EnvConfig>().biometric,
+      vault: getIt(),
+      repository: getIt(),
+      auth: getIt(),
+    ),
+  );
   // Real internet, not just Wi-Fi on: drives the offline banner.
   getIt.registerLazySingleton<ConnectivityCubit>(
     () => ConnectivityCubit(

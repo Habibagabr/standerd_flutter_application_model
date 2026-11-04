@@ -713,8 +713,14 @@ abstract class AppLocalizations {
   /// No description provided for @uploadFile.
   ///
   /// In en, this message translates to:
-  /// **'Upload a file'**
+  /// **'Upload files'**
   String get uploadFile;
+
+  /// No description provided for @uploadWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to upload'**
+  String get uploadWaiting;
 
   /// No description provided for @takePhotoAndUpload.
   ///
@@ -799,6 +805,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No uploads yet.'**
   String get noUploads;
+
+  /// No description provided for @viewPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'View photo'**
+  String get viewPhoto;
+
+  /// No description provided for @rotateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate left'**
+  String get rotateLeft;
+
+  /// No description provided for @rotateRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate right'**
+  String get rotateRight;
+
+  /// No description provided for @imageCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {count}'**
+  String imageCounter(int index, int count);
+
+  /// No description provided for @emailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get emailOrPhone;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneNumber;
+
+  /// No description provided for @countryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code'**
+  String get countryCode;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number.'**
+  String get invalidPhone;
+
+  /// No description provided for @invalidEmailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email or phone number.'**
+  String get invalidEmailOrPhone;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get otpTitle;
+
+  /// No description provided for @otpSentSms.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a {length}-digit code by SMS to'**
+  String otpSentSms(int length);
+
+  /// No description provided for @otpSentWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a {length}-digit code by WhatsApp to'**
+  String otpSentWhatsApp(int length);
+
+  /// No description provided for @otpSentEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a {length}-digit code by email to'**
+  String otpSentEmail(int length);
+
+  /// No description provided for @otpChannelSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get otpChannelSms;
+
+  /// No description provided for @otpChannelWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get otpChannelWhatsApp;
+
+  /// No description provided for @otpChannelEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get otpChannelEmail;
+
+  /// No description provided for @sendByInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by {channel} instead'**
+  String sendByInstead(String channel);
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {time}'**
+  String resendCodeIn(String time);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @otpResent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code was sent.'**
+  String get otpResent;
+
+  /// No description provided for @otpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired. Check it and try again.'**
+  String get otpInvalid;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @demoOtpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo code: {code}'**
+  String demoOtpHint(String code);
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account\'s email or phone number. We\'ll send you a code.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @sendCodeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a code to:'**
+  String get sendCodeTo;
+
+  /// No description provided for @useAnotherContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email or phone number'**
+  String get useAnotherContact;
+
+  /// No description provided for @useSavedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a saved email or phone number'**
+  String get useSavedContact;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your new password must be different from the old one.'**
+  String get newPasswordBody;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password was changed. Log in with the new one.'**
+  String get passwordChanged;
+
+  /// No description provided for @biometricLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with biometrics'**
+  String get biometricLogin;
+
+  /// No description provided for @biometricSettingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login and app lock'**
+  String get biometricSettingTitle;
+
+  /// No description provided for @biometricSettingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or face to log in and to open the app.'**
+  String get biometricSettingBody;
+
+  /// No description provided for @biometricPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get biometricPromptTitle;
+
+  /// No description provided for @appLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is locked'**
+  String get appLocked;
+
+  /// No description provided for @appLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or face to continue where you left off.'**
+  String get appLockedBody;
+
+  /// No description provided for @unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlock;
+
+  /// No description provided for @usePasswordInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with your password instead'**
+  String get usePasswordInstead;
+
+  /// No description provided for @biometricChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics changed'**
+  String get biometricChangedTitle;
+
+  /// No description provided for @biometricChangedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The fingerprints or faces on this phone have changed. For your security, biometric login was turned off. Log in with your password, then turn it on again.'**
+  String get biometricChangedBody;
+
+  /// No description provided for @biometricRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login is no longer valid. Log in with your password and turn it on again.'**
+  String get biometricRevoked;
+
+  /// No description provided for @biometricNotEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a fingerprint or face in your phone\'s settings first.'**
+  String get biometricNotEnrolled;
+
+  /// No description provided for @biometricFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The biometric check did not work. Try again, or use your password.'**
+  String get biometricFailed;
+
+  /// No description provided for @biometricTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric login is on.'**
+  String get biometricTurnedOn;
+
+  /// No description provided for @forgotPasswordLinkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account\'s email or phone number. We\'ll send you a link to reset your password.'**
+  String get forgotPasswordLinkBody;
+
+  /// No description provided for @sendLinkTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a reset link to:'**
+  String get sendLinkTo;
+
+  /// No description provided for @sendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get sendLink;
+
+  /// No description provided for @usePhoneForCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes are sent to phone numbers only. Enter your phone number.'**
+  String get usePhoneForCode;
+
+  /// No description provided for @useEmailForCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes are sent by email only. Enter your email.'**
+  String get useEmailForCode;
+
+  /// No description provided for @resetLinkSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your messages'**
+  String get resetLinkSentTitle;
+
+  /// No description provided for @resetLinkSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists, we sent a link to reset your password to:'**
+  String get resetLinkSentBody;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to login'**
+  String get backToLogin;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get justNow;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a minute ago} other{{count} minutes ago}}'**
+  String minutesAgo(int count);
+
+  /// No description provided for @hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{an hour ago} other{{count} hours ago}}'**
+  String hoursAgo(int count);
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{a day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
+
+  /// No description provided for @inMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in a minute} other{in {count} minutes}}'**
+  String inMinutes(int count);
+
+  /// No description provided for @inHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in an hour} other{in {count} hours}}'**
+  String inHours(int count);
+
+  /// No description provided for @inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in a day} other{in {count} days}}'**
+  String inDays(int count);
 }
 
 class _AppLocalizationsDelegate

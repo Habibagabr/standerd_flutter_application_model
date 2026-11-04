@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import '../config/env_config.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/connectivity_interceptor.dart';
+import 'ssl/ssl_pinning.dart';
 import 'tokens/token_manager.dart';
 
 /// Builds the app's Dio clients from the [EnvConfig] of the build.
@@ -62,6 +63,14 @@ abstract final class DioFactory {
         headers: {'Accept': 'application/json'},
       ),
     );
+    // SSL pinning for the API, when the env turns it on and the API is
+    // https. An http:// API (e.g. a local server) is never pinned.
+    if (env.usesSslPinning) {
+      dio.httpClientAdapter = SslPinning(env.ssl.pins)
+          .adapterFor(Uri.parse(env.baseUrl).host);
+    } else if (kDebugMode && env.ssl.pinningEnabled) {
+      debugPrint('SSL pinning is off: ${env.baseUrl} is not https.');
+    }
     if (languageCode != null) {
       dio.interceptors.add(
         InterceptorsWrapper(

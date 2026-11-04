@@ -8,12 +8,13 @@ import '../../core/extensions/localization_extension.dart';
 import '../../core/theme/theme.dart';
 import 'upload_task_tile.dart';
 
-/// An "Upload a file" button (plus [actions]) and the list of uploads with
+/// An "Upload files" button (several at once, plus [actions]) and the list
+/// of uploads with
 /// their progress.
 class UploadsSection extends StatelessWidget {
   const UploadsSection({super.key, this.actions = const []});
 
-  /// More buttons next to "Upload a file", e.g. one that takes a photo
+  /// More buttons next to "Upload files", e.g. one that takes a photo
   /// and passes it to `UploadController.upload`.
   final List<Widget> actions;
 

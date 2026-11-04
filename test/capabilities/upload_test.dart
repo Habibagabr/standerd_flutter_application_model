@@ -15,11 +15,14 @@ import 'package:standerd_flutter_application_model/core/di/injection.dart';
 import '../core/widgets/helpers.dart';
 
 /// An uploader the test drives by hand: [progress] sends bytes, [finish]
-/// and [fail] end the upload.
+/// and [fail] end the upload of [name] (the latest one when not given).
 class ManualUploader implements FileUploader {
   final List<XFile> uploaded = [];
-  Completer<void>? _done;
-  UploadProgressCallback? _onProgress;
+
+  /// The file names being uploaded right now, oldest first.
+  final List<String> running = [];
+  final Map<String, Completer<void>> _done = {};
+  final Map<String, UploadProgressCallback?> _onProgress = {};
 
   @override
   Future<void> upload(
@@ -30,19 +33,22 @@ class ManualUploader implements FileUploader {
     UploadProgressCallback? onProgress,
   }) {
     uploaded.add(file);
-    _onProgress = onProgress;
-    final Completer<void> done = _done = Completer<void>();
+    running.add(fileName);
+    _onProgress[fileName] = onProgress;
+    final Completer<void> done = _done[fileName] = Completer<void>();
     cancelToken.whenCancel.then((e) {
       if (!done.isCompleted) done.completeError(e);
     });
-    return done.future;
+    return done.future.whenComplete(() => running.remove(fileName));
   }
 
-  void progress(int sent, int total) => _onProgress?.call(sent, total);
+  void progress(int sent, int total, [String? name]) =>
+      _onProgress[name ?? running.last]?.call(sent, total);
 
-  void finish() => _done!.complete();
+  void finish([String? name]) => _done[name ?? running.last]!.complete();
 
-  void fail(Object error) => _done!.completeError(error);
+  void fail(Object error, [String? name]) =>
+      _done[name ?? running.last]!.completeError(error);
 }
 
 XFile fileOf(int bytes, {String? path}) =>
@@ -68,6 +74,88 @@ void main() {
   tearDown(() => controller.close());
 
   UploadTask only() => controller.state.single;
+
+  group('Several files at once', () {
+    Future<void> addFiles(int count) async {
+      for (int i = 1; i <= count; i++) {
+        await controller.upload(fileOf(100), name: 'f$i.jpg');
+      }
+      await pumpEventQueue();
+    }
+
+    UploadStatus statusOf(String name) =>
+        controller.state.firstWhere((t) => t.fileName == name).status;
+
+    test('3 upload together; the rest wait, then follow in order', () async {
+      await addFiles(5);
+      expect(uploader.running, ['f1.jpg', 'f2.jpg', 'f3.jpg']);
+      expect(statusOf('f4.jpg'), UploadStatus.queued);
+      expect(statusOf('f5.jpg'), UploadStatus.queued);
+      expect(store.records, hasLength(5), reason: 'waiting ones saved too');
+
+      uploader.finish('f2.jpg');
+      await pumpEventQueue();
+      expect(statusOf('f2.jpg'), UploadStatus.completed);
+      expect(uploader.running, ['f1.jpg', 'f3.jpg', 'f4.jpg']);
+
+      for (final name in ['f1.jpg', 'f3.jpg', 'f4.jpg']) {
+        uploader.finish(name);
+      }
+      await pumpEventQueue();
+      expect(uploader.running, ['f5.jpg']);
+      uploader.finish('f5.jpg');
+      await pumpEventQueue();
+      expect(
+        controller.state.every((t) => t.status == UploadStatus.completed),
+        isTrue,
+      );
+      expect(store.records, isEmpty);
+    });
+
+    test('a waiting file can be cancelled without starting', () async {
+      await addFiles(4);
+      final String id = controller.state
+          .firstWhere((t) => t.fileName == 'f4.jpg')
+          .id;
+      controller.cancel(id);
+      await pumpEventQueue();
+      expect(statusOf('f4.jpg'), UploadStatus.cancelled);
+
+      uploader.finish('f1.jpg');
+      await pumpEventQueue();
+      expect(uploader.uploaded, hasLength(3), reason: 'f4 never started');
+    });
+
+    test('leaving the app interrupts the running and the waiting', () async {
+      await addFiles(5);
+      controller.appLeft();
+      await pumpEventQueue();
+      expect(
+        controller.state.every((t) => t.status == UploadStatus.interrupted),
+        isTrue,
+      );
+      expect(uploader.uploaded, hasLength(3), reason: 'nothing new started');
+      expect(controller.takeUnseenInterruptions(), hasLength(5));
+    });
+
+    test('a retry waits its turn when the slots are busy', () async {
+      await addFiles(3);
+      uploader.fail(StateError('down'), 'f1.jpg');
+      await pumpEventQueue();
+      await controller.upload(fileOf(100), name: 'f4.jpg');
+      await pumpEventQueue();
+      expect(uploader.running, ['f2.jpg', 'f3.jpg', 'f4.jpg']);
+
+      final String f1 = controller.state
+          .firstWhere((t) => t.fileName == 'f1.jpg')
+          .id;
+      await controller.retry(f1);
+      expect(statusOf('f1.jpg'), UploadStatus.queued);
+      uploader.finish('f2.jpg');
+      await pumpEventQueue();
+      expect(statusOf('f1.jpg'), UploadStatus.uploading);
+    });
+  });
 
   group('UploadController', () {
     test('shows progress, then completed; nothing left saved', () async {
@@ -313,6 +401,23 @@ void main() {
     });
 
     tearDown(getIt.reset);
+
+    testWidgets('waiting: says so, can be cancelled', (tester) async {
+      await pumpApp(
+        tester,
+        const UploadTaskTile(
+          task: UploadTask(
+            id: '1',
+            fileName: 'f4.jpg',
+            totalBytes: 2048,
+            status: UploadStatus.queued,
+          ),
+        ),
+      );
+      expect(find.text('Waiting to upload · 2.0 KB'), findsOneWidget);
+      expect(find.byTooltip('Cancel upload'), findsOneWidget);
+      expect(find.text('Retry'), findsNothing);
+    });
 
     testWidgets('uploading: bar, percent, sizes and a cancel button', (
       tester,

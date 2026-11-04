@@ -220,12 +220,12 @@ return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.ava
 @JsonSerializable()
 
 class _UserData extends UserData {
-  const _UserData({@JsonKey(fromJson: _idFromJson) required this.id, required this.name, required this.email, @JsonKey(unknownEnumValue: UserRole.unknown) this.role = UserRole.user, this.phone, @JsonKey(name: 'avatar_url') this.avatarUrl}): super._();
+  const _UserData({@JsonKey(fromJson: _idFromJson) required this.id, required this.name, this.email = '', @JsonKey(unknownEnumValue: UserRole.unknown) this.role = UserRole.user, this.phone, @JsonKey(name: 'avatar_url') this.avatarUrl}): super._();
   factory _UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);
 
 @override@JsonKey(fromJson: _idFromJson) final  String id;
 @override final  String name;
-@override final  String email;
+@override@JsonKey() final  String email;
 @override@JsonKey(unknownEnumValue: UserRole.unknown) final  UserRole role;
 @override final  String? phone;
 @override@JsonKey(name: 'avatar_url') final  String? avatarUrl;

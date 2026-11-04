@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 enum UploadStatus {
+  /// Picked, waiting for a free slot (only a few upload at once).
+  queued,
   uploading,
   completed,
   failed,
@@ -12,7 +14,8 @@ enum UploadStatus {
   /// before it finished. Uploads never continue in the background.
   interrupted;
 
-  bool get isActive => this == uploading;
+  /// Waiting or uploading: can be cancelled, not retried or dismissed.
+  bool get isActive => this == queued || this == uploading;
 }
 
 /// One file being (or that was being) uploaded, for the UI.
@@ -46,6 +49,24 @@ class UploadTask {
       totalBytes <= 0 ? 0 : (sentBytes / totalBytes).clamp(0.0, 1.0);
 
   int get percent => (progress * 100).floor();
+
+  static const Set<String> imageExtensions = {
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'webp',
+    'bmp',
+    'heic',
+    'heif',
+  };
+
+  /// A photo, by its file extension: the UI can show and open it.
+  bool get isImage {
+    final int dot = fileName.lastIndexOf('.');
+    return dot != -1 &&
+        imageExtensions.contains(fileName.substring(dot + 1).toLowerCase());
+  }
 
   UploadTask copyWith({
     int? sentBytes,

@@ -23,7 +23,7 @@ abstract class UserData with _$UserData {
   const factory UserData({
     @JsonKey(fromJson: _idFromJson) required String id,
     required String name,
-    required String email,
+    @Default('') String email,
     @JsonKey(unknownEnumValue: UserRole.unknown)
     @Default(UserRole.user)
     UserRole role,

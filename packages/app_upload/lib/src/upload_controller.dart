@@ -17,12 +17,18 @@ import 'upload_task.dart';
 /// [takeUnseenInterruptions] tells the UI so it can say so when the user
 /// comes back. An upload cut off because the app was closed is found again
 /// by [restore] on the next start.
+///
+/// Many files can be added at once; [maxConcurrent] upload together and
+/// the rest wait as [UploadStatus.queued], so large files do not split the
+/// connection between too many uploads.
 class UploadController extends Cubit<List<UploadTask>> {
   UploadController({
     required this._uploader,
     required this._store,
+    this.maxConcurrent = 3,
     bool watchAppLifecycle = true,
-  }) : super(const []) {
+  }) : assert(maxConcurrent > 0),
+       super(const []) {
     if (watchAppLifecycle) {
       _lifecycle = AppLifecycleListener(onHide: appLeft);
     }
@@ -30,6 +36,7 @@ class UploadController extends Cubit<List<UploadTask>> {
 
   final FileUploader _uploader;
   final UploadRecordStore _store;
+  final int maxConcurrent;
   AppLifecycleListener? _lifecycle;
 
   final Map<String, XFile> _files = {};
@@ -42,6 +49,10 @@ class UploadController extends Cubit<List<UploadTask>> {
   int _nextId = 0;
 
   bool get hasActiveUploads => _running.isNotEmpty;
+
+  /// The local file of an upload, to show it (e.g. a photo); null when it
+  /// is no longer known.
+  XFile? fileFor(String id) => _files[id];
 
   /// Finds uploads the app was closed in the middle of, as interrupted.
   /// Call once at start-up.
@@ -62,21 +73,34 @@ class UploadController extends Cubit<List<UploadTask>> {
     }
   }
 
-  /// Lets the user pick any file and uploads it. Null when they backed out.
-  Future<UploadTask?> pickAndUpload({
+  /// Lets the user pick files (several at once unless [allowMultiple] is
+  /// false) and uploads them. Empty when they backed out.
+  Future<List<UploadTask>> pickAndUpload({
+    bool allowMultiple = true,
     FileType type = FileType.any,
     List<String>? allowedExtensions,
   }) async {
-    final PlatformFile? picked = await whileInSystemScreen(
-      () =>
-          FilePicker.pickFile(type: type, allowedExtensions: allowedExtensions),
+    final List<PlatformFile> picked = await whileInSystemScreen(
+      () async => allowMultiple
+          ? await FilePicker.pickFiles(
+              type: type,
+              allowedExtensions: allowedExtensions,
+            )
+          : [
+              ?await FilePicker.pickFile(
+                type: type,
+                allowedExtensions: allowedExtensions,
+              ),
+            ],
     );
-    if (picked == null) return null;
-    return upload(
-      picked.xFile,
-      name: picked.name,
-      length: picked.lengthSync() ?? await picked.length(),
-    );
+    return [
+      for (final PlatformFile file in picked)
+        await upload(
+          file.xFile,
+          name: file.name,
+          length: file.lengthSync() ?? await file.length(),
+        ),
+    ];
   }
 
   /// Runs [action] (a file picker, the camera, …) without the app counting
@@ -90,24 +114,25 @@ class UploadController extends Cubit<List<UploadTask>> {
     }
   }
 
-  /// Uploads [file]; its progress shows in [state]. [name] overrides
-  /// the file name (a picked file may have none on disk).
+  /// Uploads [file], now or when a slot frees up; its progress shows in
+  /// [state]. [name] overrides the file name (a picked file may have none
+  /// on disk).
   Future<UploadTask> upload(XFile file, {String? name, int? length}) async {
     final UploadTask task = UploadTask(
       id: '${DateTime.now().microsecondsSinceEpoch}-${_nextId++}',
       fileName: name ?? file.name,
       totalBytes: length ?? await file.length(),
+      status: UploadStatus.queued,
     );
     _files[task.id] = file;
     emit([task, ...state]);
-    unawaited(_run(task));
-    return task;
+    await _enqueue(task);
+    return _task(task.id) ?? task;
   }
 
-  Future<void> _run(UploadTask task) async {
+  /// Saved first, so an upload still waiting is not lost if the app closes.
+  Future<void> _enqueue(UploadTask task) async {
     final XFile file = _files[task.id]!;
-    final CancelToken token = CancelToken();
-    _running[task.id] = token;
     await _store.save(
       UploadRecord(
         id: task.id,
@@ -116,6 +141,25 @@ class UploadController extends Cubit<List<UploadTask>> {
         path: file.path.isEmpty ? null : file.path,
       ),
     );
+    _startNext();
+  }
+
+  /// Starts waiting uploads, oldest first, while there are free slots.
+  void _startNext() {
+    if (isClosed) return;
+    // The list is newest first.
+    for (final UploadTask task in state.reversed.toList()) {
+      if (_running.length >= maxConcurrent) return;
+      if (task.status != UploadStatus.queued) continue;
+      _running[task.id] = CancelToken();
+      _update(task.id, (t) => t.copyWith(status: UploadStatus.uploading));
+      unawaited(_run(task));
+    }
+  }
+
+  Future<void> _run(UploadTask task) async {
+    final XFile file = _files[task.id]!;
+    final CancelToken token = _running[task.id]!;
 
     int lastPercent = -1;
     try {
@@ -156,20 +200,34 @@ class UploadController extends Cubit<List<UploadTask>> {
     } finally {
       _running.remove(task.id);
       _stopReasons.remove(task.id);
+      _startNext();
     }
   }
 
-  /// Stops an upload on the user's request.
-  void cancel(String id) => _stop(id, UploadStatus.cancelled);
+  /// Stops an upload, or takes it out of the queue, on the user's request.
+  void cancel(String id) {
+    if (_task(id)?.status == UploadStatus.queued) {
+      _update(id, (t) => t.copyWith(status: UploadStatus.cancelled));
+      unawaited(_store.remove(id));
+      return;
+    }
+    _stop(id, UploadStatus.cancelled);
+  }
 
-  /// Called when the app goes to the background: stops every running
-  /// upload as interrupted (uploads do not continue in the background).
+  /// Called when the app goes to the background: stops every running and
+  /// waiting upload as interrupted (uploads do not continue in the
+  /// background).
   void appLeft() {
     if (_openSystemScreens > 0) return;
-    for (final String id in [..._running.keys]) {
-      _stop(id, UploadStatus.interrupted);
-      final UploadTask? task = _task(id);
-      if (task != null) _unseenInterruptions.add(task);
+    for (final UploadTask task in [...state]) {
+      if (task.status == UploadStatus.queued) {
+        _update(task.id, (t) => t.copyWith(status: UploadStatus.interrupted));
+      } else if (_running.containsKey(task.id)) {
+        _stop(task.id, UploadStatus.interrupted);
+      } else {
+        continue;
+      }
+      _unseenInterruptions.add(task);
     }
   }
 
@@ -190,18 +248,19 @@ class UploadController extends Cubit<List<UploadTask>> {
     return unseen;
   }
 
-  /// Starts a failed or interrupted upload again, from the beginning.
+  /// Starts a failed, cancelled or interrupted upload again, from the
+  /// beginning (it waits its turn like a new one).
   Future<void> retry(String id) async {
     final UploadTask? task = _task(id);
     if (task == null || task.status.isActive || !_files.containsKey(id)) {
       return;
     }
     final UploadTask fresh = task.copyWith(
-      status: UploadStatus.uploading,
+      status: UploadStatus.queued,
       sentBytes: 0,
     );
     _update(id, (_) => fresh);
-    unawaited(_run(fresh));
+    await _enqueue(fresh);
   }
 
   /// Removes a finished, failed or interrupted upload from the list.

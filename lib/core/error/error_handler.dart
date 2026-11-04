@@ -16,15 +16,16 @@ abstract final class ErrorHandler {
     Locale? locale,
     Map<ApiErrorType, String Function(AppLocalizations tr)>? messages,
   }) {
-    if (error is AppFailure) return error;
-
     final AppLocalizations tr = lookupAppLocalizations(
       locale ?? _currentLocale,
     );
 
+    // Already mapped (e.g. an ApiFailure): only [messages] may change it.
     final AppFailure failure = switch (error) {
+      AppFailure() => error,
       DioException() => _fromDio(error, tr),
       SocketException() => _failure(ApiErrorType.noInternet, tr),
+      TlsException() => _failure(ApiErrorType.badCertificate, tr),
       TimeoutException() => _failure(ApiErrorType.timeout, tr),
       _ => _failure(ApiErrorType.unknown, tr),
     };
@@ -66,6 +67,10 @@ abstract final class ErrorHandler {
       DioExceptionType.transformTimeout => ApiErrorType.timeout,
       DioExceptionType.badCertificate => ApiErrorType.badCertificate,
       DioExceptionType.cancel => ApiErrorType.cancelled,
+      // A failed TLS check (e.g. SSL pinning) is not "no internet".
+      DioExceptionType.connectionError || DioExceptionType.unknown
+          when error.error is TlsException =>
+        ApiErrorType.badCertificate,
       DioExceptionType.connectionError => ApiErrorType.noInternet,
       DioExceptionType.badResponse => ApiErrorType.fromStatusCode(
         error.response?.statusCode,

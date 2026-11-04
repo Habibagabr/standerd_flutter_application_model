@@ -9,6 +9,18 @@ abstract final class ApiEndpoints {
   /// the accessRefresh token strategy.
   static const String refreshToken = '/auth/refresh';
 
+  /// One-time codes: sign-up confirmation and password reset.
+  static const String forgotPassword = '/auth/forgot-password';
+  static const String resendOtp = '/auth/otp/resend';
+  static const String verifyOtp = '/auth/otp/verify';
+  static const String resetPassword = '/auth/reset-password';
+
+  /// POST: a token for biometric login on this phone; DELETE: revoke it.
+  static const String biometricEnable = '/auth/biometric';
+
+  /// Takes the biometric token, returns tokens and the user like login.
+  static const String biometricLogin = '/auth/biometric/login';
+
   /// Takes one file as multipart/form-data (field "file"). app_upload.
   static const String upload = '/files';
 

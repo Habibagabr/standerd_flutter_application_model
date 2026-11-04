@@ -57,6 +57,12 @@ dependencies:
     path: packages/app_location
   app_upload:
     path: packages/app_upload
+  pinput: ^5.0.1
+  smart_auth: ^3.2.0
+  biometric_storage: ^6.0.0-dev.7
+  crypto: ^3.0.8
+  cached_network_image: ^4.0.6
+  flutter_cache_manager: ^3.5.0
 
 dev_dependencies:
   flutter_test:

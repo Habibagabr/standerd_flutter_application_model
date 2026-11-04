@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/data/models/auth_options.dart';
+import '../../features/auth/data/models/otp_session.dart';
+import '../../features/auth/ui/screens/forgot_password_screen.dart';
 import '../../features/auth/ui/screens/login_screen.dart';
+import '../../features/auth/ui/screens/new_password_screen.dart';
+import '../../features/auth/ui/screens/otp_screen.dart';
 import '../../features/auth/ui/screens/signup_screen.dart';
 import '../../features/home/ui/screens/home_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
@@ -30,11 +35,26 @@ abstract final class AppRouter {
     onGenerateRoute(RouteSettings(name: initialRoute)),
   ];
 
+  static AuthOptions get _auth => getIt<AuthOptions>();
+
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     final WidgetBuilder builder = switch (settings.name) {
       AppRoutes.onboarding => (_) => const OnboardingScreen(),
       AppRoutes.login => (_) => const LoginScreen(),
-      AppRoutes.signup => (_) => const SignupScreen(),
+      // Turned off in the env: the login screen instead.
+      AppRoutes.signup => (
+        _,
+      ) => _auth.signupEnabled ? const SignupScreen() : const LoginScreen(),
+      AppRoutes.forgotPassword =>
+        (_) => _auth.forgotPasswordEnabled
+            ? const ForgotPasswordScreen()
+            : const LoginScreen(),
+      AppRoutes.otp => (_) => OtpScreen(
+        session: settings.arguments! as OtpSession,
+      ),
+      AppRoutes.newPassword => (_) => NewPasswordScreen(
+        resetToken: settings.arguments! as String,
+      ),
       _ => (_) => const HomeScreen(),
     };
     return SlidePageRoute(builder: builder, settings: settings);

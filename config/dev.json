@@ -3,6 +3,19 @@
   "baseUrl": "https://dev-api.example.com",
   "tokenStrategy": "accessRefresh",
 
+  "sslPinningEnabled": false,
+  "sslPins": "",
+
+  "biometricEnabled": true,
+  "appLockAfterSeconds": 5,
+
+  "signupEnabled": true,
+  "signupVerification": "otp",
+  "forgotPasswordEnabled": true,
+  "forgotPasswordMethod": "otp",
+  "otpChannels": "sms,whatsapp,email",
+  "otpSmsAutofill": "userConsent",
+
   "firebaseEnabled": false,
   "pushNotificationsEnabled": false,
   "crashReportingEnabled": false,

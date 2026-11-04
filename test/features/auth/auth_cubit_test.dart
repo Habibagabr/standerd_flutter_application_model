@@ -6,6 +6,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 import 'package:standerd_flutter_application_model/core/cache/cache_helper.dart';
 import 'package:standerd_flutter_application_model/core/config/env_config.dart';
+import 'package:standerd_flutter_application_model/features/auth/data/models/auth_contact.dart';
 import 'package:standerd_flutter_application_model/core/di/injection.dart';
 import 'package:standerd_flutter_application_model/core/network/network.dart';
 import 'package:standerd_flutter_application_model/features/auth/cubit/auth_cubit.dart';
@@ -20,16 +21,18 @@ class FailingAuthRepository extends AuthRepository {
   FailingAuthRepository({required super.tokenManager});
 
   @override
-  Future<UserData> login({required String email, required String password}) {
+  Future<ApiResult<UserData>> login({
+    required AuthContact contact,
+    required String password,
+    required CancelToken cancelToken,
+  }) => ApiResult.guard(() {
     final request = RequestOptions(path: '/login');
-    return Future.error(
-      DioException(
-        requestOptions: request,
-        type: DioExceptionType.badResponse,
-        response: Response(requestOptions: request, statusCode: 401),
-      ),
+    throw DioException(
+      requestOptions: request,
+      type: DioExceptionType.badResponse,
+      response: Response(requestOptions: request, statusCode: 401),
     );
-  }
+  });
 }
 
 Future<void> setUpWith(Map<String, Object> saved) async {
@@ -62,7 +65,7 @@ void main() {
     final states = <Object>[];
     final sub = cubit.stream.listen(states.add);
 
-    await cubit.login(email: ' user@hts.com ', password: 'secret123');
+    await cubit.login(identifier: ' user@hts.com ', password: 'secret123');
     await pumpEventQueue();
     await sub.cancel();
 
@@ -94,7 +97,7 @@ void main() {
       );
       final cubit = getIt<AuthCubit>();
 
-      await cubit.login(email: 'user@hts.com', password: 'wrong');
+      await cubit.login(identifier: 'user@hts.com', password: 'wrong');
 
       final state = cubit.state;
       expect(state, isA<AuthFailure>());
@@ -128,7 +131,7 @@ void main() {
     test('Login saves the user, and a restart reads it back', () async {
       await setUpWith({});
       await getIt<AuthCubit>().login(
-        email: 'admin@hts.com',
+        identifier: 'admin@hts.com',
         password: 'secret123',
       );
       final UserData? loggedIn = getIt<AuthCubit>().user;
@@ -194,7 +197,7 @@ void main() {
       await setUpWith({});
       final TokenStorage storage = getIt();
       await getIt<AuthCubit>().login(
-        email: 'user@hts.com',
+        identifier: 'user@hts.com',
         password: 'secret123',
       );
       expect(await storage.readAccessToken(), isNotNull);

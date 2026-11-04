@@ -9,7 +9,7 @@ part of 'user_data.dart';
 _UserData _$UserDataFromJson(Map<String, dynamic> json) => _UserData(
   id: _idFromJson(json['id']),
   name: json['name'] as String,
-  email: json['email'] as String,
+  email: json['email'] as String? ?? '',
   role:
       $enumDecodeNullable(
         _$UserRoleEnumMap,

@@ -1,34 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:pinput/pinput.dart';
 
 import 'package:standerd_flutter_application_model/core/cache/cache_helper.dart';
-import 'package:standerd_flutter_application_model/core/di/injection.dart';
 import 'package:standerd_flutter_application_model/core/widgets/app_switch.dart';
-import 'package:standerd_flutter_application_model/main.dart';
 
-import 'helpers/fake_capabilities.dart';
-import 'helpers/fake_connectivity.dart';
+import 'helpers/launch_app.dart';
 import 'helpers/test_users.dart';
-
-/// Starts the app with [saved] already on disk, as if from earlier launches.
-Future<void> launch(
-  WidgetTester tester, [
-  Map<String, Object> saved = const {},
-]) async {
-  FlutterSecureStorage.setMockInitialValues({});
-  SharedPreferencesAsyncPlatform.instance =
-      InMemorySharedPreferencesAsync.withData(saved);
-  // A fresh getIt per test, built from the saved values above.
-  await getIt.reset();
-  await setupDependencies();
-  useFakeConnectivity();
-  useFakeCapabilities();
-  await tester.pumpWidget(const MyApp());
-  await tester.pumpAndSettle();
-}
 
 void main() {
   testWidgets('First launch shows onboarding, Get started opens login', (
@@ -65,7 +43,7 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Login'), findsOneWidget);
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Email'),
+      find.widgetWithText(TextFormField, 'Email or phone number'),
       'user@hts.com',
     );
     await tester.enterText(
@@ -89,7 +67,7 @@ void main() {
     expect(find.text('This field is required.'), findsNWidgets(2));
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Email'),
+      find.widgetWithText(TextFormField, 'Email or phone number'),
       'not-an-email',
     );
     await tester.enterText(
@@ -97,7 +75,7 @@ void main() {
       '123',
     );
     await tester.pumpAndSettle();
-    expect(find.text('Enter a valid email address.'), findsOneWidget);
+    expect(find.text('Enter a valid email or phone number.'), findsOneWidget);
     expect(
       find.text('Password must be at least 6 characters.'),
       findsOneWidget,
@@ -109,26 +87,32 @@ void main() {
     expect(CacheHelper.getUserData(), isNull);
   });
 
-  testWidgets('Signup with valid fields opens home', (tester) async {
+  testWidgets('Sign up by email: the emailed code opens home', (tester) async {
     await launch(tester, {CacheKeys.isOnboardingSeen: true});
     await tester.tap(find.text("Don't have an account? Sign up"));
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(Tab, 'Email'));
+    await tester.pumpAndSettle();
 
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Name'),
-      'Habiba',
+    Finder field(String label) =>
+        find.widgetWithText(TextFormField, label).hitTestable();
+    await tester.enterText(field('Name'), 'Habiba');
+    await tester.enterText(field('Email'), 'user@hts.com');
+    await tester.enterText(field('Password'), 'secret123');
+    await tester.tap(
+      find.widgetWithText(ElevatedButton, 'Create account').hitTestable(),
     );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Email'),
-      'user@hts.com',
-    );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Password'),
-      'secret123',
-    );
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Sign up'));
+    // The code screen never settles (cursor, countdown): pump a while.
+    await pumpFor(tester);
+
+    expect(find.text('We sent a 6-digit code by email to'), findsOneWidget);
+    expect(find.text('u••••r@hts.com'), findsOneWidget);
+    expect(CacheHelper.getUserData(), isNull, reason: 'not before the code');
+
+    await tester.enterText(find.byType(Pinput), '123456');
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Home'), findsOneWidget);
+    expect(find.text('Hello, Habiba'), findsOneWidget);
     expect(CacheHelper.getUserData(), isNotNull);
   });
 
@@ -210,7 +194,7 @@ void main() {
   ) async {
     await launch(tester, {CacheKeys.isOnboardingSeen: true});
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Email'),
+      find.widgetWithText(TextFormField, 'Email or phone number'),
       'admin@hts.com',
     );
     await tester.enterText(
