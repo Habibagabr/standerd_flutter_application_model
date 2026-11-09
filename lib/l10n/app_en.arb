@@ -39,11 +39,6 @@
   "onboardingBody2": "Keep track of your work and find it again in seconds.",
   "onboardingTitle3": "Get notified",
   "onboardingBody3": "Get updates the moment something changes.",
-  "country": "Country",
-  "typeToSearch": "Type to search",
-  "openShortSheet": "Open short sheet",
-  "openLongSheet": "Open long sheet",
-  "shortSheetBody": "This sheet is only as tall as its content. Tap outside or drag it down to close it.",
   "close": "Close",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
@@ -67,14 +62,6 @@
   "timeoutMessage": "The server did not answer in time. Please try again.",
   "unauthorizedTitle": "Session expired",
   "unauthorizedMessage": "Please log in again to continue.",
-  "showSuccess": "Show success",
-  "showError": "Show error",
-  "demoSuccessMessage": "Your changes were saved.",
-  "demoErrorMessage": "Your changes could not be saved.",
-  "openDialog": "Open pop-up",
-  "dialogTitle": "Save changes?",
-  "dialogBody": "Your changes will be saved to your account.",
-  "screenStates": "Screen states",
   "loadMoreFailed": "Could not load more.",
   "fieldRequired": "This field is required.",
   "errorNoInternet": "No internet connection. Check your connection and try again.",
@@ -97,15 +84,6 @@
   "@passwordTooShort": {
     "placeholders": {
       "min": {
-        "type": "int"
-      }
-    }
-  },
-  "paginatedList": "Paginated list (pull down to refresh)",
-  "itemNumber": "Item {number}",
-  "@itemNumber": {
-    "placeholders": {
-      "number": {
         "type": "int"
       }
     }
@@ -149,7 +127,6 @@
   "uploads": "Uploads",
   "uploadFile": "Upload files",
   "uploadWaiting": "Waiting to upload",
-  "takePhotoAndUpload": "Take a photo and upload",
   "uploadProgress": "{percent}% · {sent} of {total}",
   "@uploadProgress": {
     "placeholders": {

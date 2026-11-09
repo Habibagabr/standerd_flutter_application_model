@@ -248,36 +248,6 @@ abstract class AppLocalizations {
   /// **'Get updates the moment something changes.'**
   String get onboardingBody3;
 
-  /// No description provided for @country.
-  ///
-  /// In en, this message translates to:
-  /// **'Country'**
-  String get country;
-
-  /// No description provided for @typeToSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Type to search'**
-  String get typeToSearch;
-
-  /// No description provided for @openShortSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Open short sheet'**
-  String get openShortSheet;
-
-  /// No description provided for @openLongSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Open long sheet'**
-  String get openLongSheet;
-
-  /// No description provided for @shortSheetBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This sheet is only as tall as its content. Tap outside or drag it down to close it.'**
-  String get shortSheetBody;
-
   /// No description provided for @close.
   ///
   /// In en, this message translates to:
@@ -416,54 +386,6 @@ abstract class AppLocalizations {
   /// **'Please log in again to continue.'**
   String get unauthorizedMessage;
 
-  /// No description provided for @showSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show success'**
-  String get showSuccess;
-
-  /// No description provided for @showError.
-  ///
-  /// In en, this message translates to:
-  /// **'Show error'**
-  String get showError;
-
-  /// No description provided for @demoSuccessMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your changes were saved.'**
-  String get demoSuccessMessage;
-
-  /// No description provided for @demoErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your changes could not be saved.'**
-  String get demoErrorMessage;
-
-  /// No description provided for @openDialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Open pop-up'**
-  String get openDialog;
-
-  /// No description provided for @dialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Save changes?'**
-  String get dialogTitle;
-
-  /// No description provided for @dialogBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your changes will be saved to your account.'**
-  String get dialogBody;
-
-  /// No description provided for @screenStates.
-  ///
-  /// In en, this message translates to:
-  /// **'Screen states'**
-  String get screenStates;
-
   /// No description provided for @loadMoreFailed.
   ///
   /// In en, this message translates to:
@@ -577,18 +499,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least {min} characters.'**
   String passwordTooShort(int min);
-
-  /// No description provided for @paginatedList.
-  ///
-  /// In en, this message translates to:
-  /// **'Paginated list (pull down to refresh)'**
-  String get paginatedList;
-
-  /// No description provided for @itemNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Item {number}'**
-  String itemNumber(int number);
 
   /// No description provided for @permissionNeededTitle.
   ///
@@ -721,12 +631,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting to upload'**
   String get uploadWaiting;
-
-  /// No description provided for @takePhotoAndUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Take a photo and upload'**
-  String get takePhotoAndUpload;
 
   /// No description provided for @uploadProgress.
   ///

@@ -37,8 +37,20 @@ abstract final class AppRouter {
 
   static AuthOptions get _auth => getIt<AuthOptions>();
 
+  /// Replaces the screen of a route without editing this router, e.g. a
+  /// separate build or entry point that opens another home:
+  /// `AppRouter.screenOverrides[AppRoutes.home] = (_) => const OtherHome();`
+  /// Set it before `runApp`. Empty in a normal build.
+  static final Map<String, WidgetBuilder> screenOverrides = {};
+
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
-    final WidgetBuilder builder = switch (settings.name) {
+    final WidgetBuilder builder =
+        screenOverrides[settings.name] ?? _builderFor(settings);
+    return SlidePageRoute(builder: builder, settings: settings);
+  }
+
+  static WidgetBuilder _builderFor(RouteSettings settings) {
+    return switch (settings.name) {
       AppRoutes.onboarding => (_) => const OnboardingScreen(),
       AppRoutes.login => (_) => const LoginScreen(),
       // Turned off in the env: the login screen instead.
@@ -57,6 +69,5 @@ abstract final class AppRouter {
       ),
       _ => (_) => const HomeScreen(),
     };
-    return SlidePageRoute(builder: builder, settings: settings);
   }
 }

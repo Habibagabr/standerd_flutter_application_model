@@ -91,22 +91,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingBody3 => 'Get updates the moment something changes.';
 
   @override
-  String get country => 'Country';
-
-  @override
-  String get typeToSearch => 'Type to search';
-
-  @override
-  String get openShortSheet => 'Open short sheet';
-
-  @override
-  String get openLongSheet => 'Open long sheet';
-
-  @override
-  String get shortSheetBody =>
-      'This sheet is only as tall as its content. Tap outside or drag it down to close it.';
-
-  @override
   String get close => 'Close';
 
   @override
@@ -178,30 +162,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unauthorizedMessage => 'Please log in again to continue.';
 
   @override
-  String get showSuccess => 'Show success';
-
-  @override
-  String get showError => 'Show error';
-
-  @override
-  String get demoSuccessMessage => 'Your changes were saved.';
-
-  @override
-  String get demoErrorMessage => 'Your changes could not be saved.';
-
-  @override
-  String get openDialog => 'Open pop-up';
-
-  @override
-  String get dialogTitle => 'Save changes?';
-
-  @override
-  String get dialogBody => 'Your changes will be saved to your account.';
-
-  @override
-  String get screenStates => 'Screen states';
-
-  @override
   String get loadMoreFailed => 'Could not load more.';
 
   @override
@@ -266,14 +226,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String passwordTooShort(int min) {
     return 'Password must be at least $min characters.';
-  }
-
-  @override
-  String get paginatedList => 'Paginated list (pull down to refresh)';
-
-  @override
-  String itemNumber(int number) {
-    return 'Item $number';
   }
 
   @override
@@ -352,9 +304,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uploadWaiting => 'Waiting to upload';
-
-  @override
-  String get takePhotoAndUpload => 'Take a photo and upload';
 
   @override
   String uploadProgress(int percent, String sent, String total) {

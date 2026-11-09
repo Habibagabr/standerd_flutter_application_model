@@ -89,22 +89,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingBody3 => 'احصل على التحديثات فور حدوث أي تغيير.';
 
   @override
-  String get country => 'الدولة';
-
-  @override
-  String get typeToSearch => 'اكتب للبحث';
-
-  @override
-  String get openShortSheet => 'فتح نافذة قصيرة';
-
-  @override
-  String get openLongSheet => 'فتح نافذة طويلة';
-
-  @override
-  String get shortSheetBody =>
-      'هذه النافذة بطول محتواها فقط. اضغط خارجها أو اسحبها لأسفل لإغلاقها.';
-
-  @override
   String get close => 'إغلاق';
 
   @override
@@ -175,30 +159,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unauthorizedMessage => 'سجّل الدخول مرة أخرى للمتابعة.';
 
   @override
-  String get showSuccess => 'عرض رسالة نجاح';
-
-  @override
-  String get showError => 'عرض رسالة خطأ';
-
-  @override
-  String get demoSuccessMessage => 'تم حفظ تغييراتك.';
-
-  @override
-  String get demoErrorMessage => 'تعذّر حفظ تغييراتك.';
-
-  @override
-  String get openDialog => 'فتح نافذة منبثقة';
-
-  @override
-  String get dialogTitle => 'حفظ التغييرات؟';
-
-  @override
-  String get dialogBody => 'سيتم حفظ تغييراتك في حسابك.';
-
-  @override
-  String get screenStates => 'حالات الشاشة';
-
-  @override
   String get loadMoreFailed => 'تعذّر تحميل المزيد.';
 
   @override
@@ -259,14 +219,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String passwordTooShort(int min) {
     return 'يجب ألا تقل كلمة المرور عن $min أحرف.';
-  }
-
-  @override
-  String get paginatedList => 'قائمة بصفحات (اسحب لأسفل للتحديث)';
-
-  @override
-  String itemNumber(int number) {
-    return 'عنصر $number';
   }
 
   @override
@@ -343,9 +295,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get uploadWaiting => 'في انتظار الرفع';
-
-  @override
-  String get takePhotoAndUpload => 'التقاط صورة ورفعها';
 
   @override
   String uploadProgress(int percent, String sent, String total) {

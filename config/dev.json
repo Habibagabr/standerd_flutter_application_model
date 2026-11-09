@@ -27,5 +27,6 @@
   "firebaseAndroidAppId": "",
   "firebaseIosApiKey": "",
   "firebaseIosAppId": "",
-  "firebaseIosBundleId": ""
+  "firebaseIosBundleId":
+  ""
 }

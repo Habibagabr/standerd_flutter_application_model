@@ -14,10 +14,12 @@ class BiometricConfig {
 
   static const BiometricConfig disabled = BiometricConfig();
 
+  /// Without an env file (a plain run) the build is dev, so it gets dev's
+  /// values: biometrics on, locked after 5 s away.
   factory BiometricConfig.fromEnvironment() => const BiometricConfig(
-    enabled: bool.fromEnvironment('biometricEnabled'),
+    enabled: bool.fromEnvironment('biometricEnabled', defaultValue: true),
     lockAfter: Duration(
-      seconds: int.fromEnvironment('appLockAfterSeconds', defaultValue: 30),
+      seconds: int.fromEnvironment('appLockAfterSeconds', defaultValue: 5),
     ),
   );
 

@@ -9,11 +9,10 @@ import '../../../../core/widgets/app_segmented_tile_btn.dart';
 import '../../../../core/widgets/app_switch.dart';
 import '../../../auth/cubit/auth_cubit.dart';
 import '../../../biometric/ui/biometric_setting_tile.dart';
-import '../widgets/capabilities_demo.dart';
-import '../widgets/core_widgets_demo.dart';
 import '../widgets/user_header.dart';
-import '../widgets/paginated_list_demo.dart';
 
+/// The app's home: who is logged in, the app settings and logout. A
+/// starting point for each project's own home.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -53,12 +52,6 @@ class HomeScreen extends StatelessWidget {
           ),
           AppGaps.verticalSm,
           const BiometricSettingTile(),
-          AppGaps.verticalLg,
-          const CapabilitiesDemo(),
-          AppGaps.verticalLg,
-          const CoreWidgetsDemo(),
-          AppGaps.verticalLg,
-          const PaginatedListDemo(),
           AppGaps.verticalLg,
           OutlinedButton.icon(
             onPressed: () => context.read<AuthCubit>().logout(),
