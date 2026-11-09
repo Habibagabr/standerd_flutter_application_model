@@ -66,5 +66,20 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- Push notifications: lets data messages wake the app in the background. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<!-- http:// only to local-network servers (an env whose API is a dev
+	     machine). Every other host must be https. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<!-- Biometric login and app lock (Face ID). -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to log in and to open the app.</string>
 </dict>
 </plist>

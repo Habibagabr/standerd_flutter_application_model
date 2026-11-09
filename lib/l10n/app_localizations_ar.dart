@@ -46,6 +46,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logout => 'تسجيل الخروج';
 
   @override
+  String helloUser(String name) {
+    return 'مرحباً، $name';
+  }
+
+  @override
+  String userRole(String role) {
+    return 'الدور: $role';
+  }
+
+  @override
+  String get adminPanel => 'لوحة المسؤول';
+
+  @override
+  String get adminPanelBody => 'هذه البطاقة تظهر للمسؤولين فقط.';
+
+  @override
   String get skip => 'تخطي';
 
   @override
@@ -71,22 +87,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingBody3 => 'احصل على التحديثات فور حدوث أي تغيير.';
-
-  @override
-  String get country => 'الدولة';
-
-  @override
-  String get typeToSearch => 'اكتب للبحث';
-
-  @override
-  String get openShortSheet => 'فتح نافذة قصيرة';
-
-  @override
-  String get openLongSheet => 'فتح نافذة طويلة';
-
-  @override
-  String get shortSheetBody =>
-      'هذه النافذة بطول محتواها فقط. اضغط خارجها أو اسحبها لأسفل لإغلاقها.';
 
   @override
   String get close => 'إغلاق';
@@ -159,37 +159,490 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unauthorizedMessage => 'سجّل الدخول مرة أخرى للمتابعة.';
 
   @override
-  String get showSuccess => 'عرض رسالة نجاح';
-
-  @override
-  String get showError => 'عرض رسالة خطأ';
-
-  @override
-  String get demoSuccessMessage => 'تم حفظ تغييراتك.';
-
-  @override
-  String get demoErrorMessage => 'تعذّر حفظ تغييراتك.';
-
-  @override
-  String get openDialog => 'فتح نافذة منبثقة';
-
-  @override
-  String get dialogTitle => 'حفظ التغييرات؟';
-
-  @override
-  String get dialogBody => 'سيتم حفظ تغييراتك في حسابك.';
-
-  @override
-  String get screenStates => 'حالات الشاشة';
-
-  @override
   String get loadMoreFailed => 'تعذّر تحميل المزيد.';
 
   @override
-  String get paginatedList => 'قائمة بصفحات (اسحب لأسفل للتحديث)';
+  String get fieldRequired => 'هذا الحقل مطلوب.';
 
   @override
-  String itemNumber(int number) {
-    return 'عنصر $number';
+  String get errorNoInternet =>
+      'لا يوجد اتصال بالإنترنت. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get errorTimeout => 'الخادم يستغرق وقتاً طويلاً للرد. حاول مرة أخرى.';
+
+  @override
+  String get errorBadCertificate => 'الاتصال غير آمن. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorCancelled => 'تم إلغاء الطلب.';
+
+  @override
+  String get errorBadRequest => 'الطلب غير صالح. تحقق من بياناتك.';
+
+  @override
+  String get errorUnauthorized => 'انتهت جلستك. سجّل الدخول مرة أخرى.';
+
+  @override
+  String get errorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get errorForbidden => 'ليست لديك صلاحية للقيام بذلك.';
+
+  @override
+  String get errorNotFound => 'لم يتم العثور على ما تبحث عنه.';
+
+  @override
+  String get errorConflict => 'هذا موجود بالفعل.';
+
+  @override
+  String get errorValidation => 'بعض البيانات التي أدخلتها غير صالحة.';
+
+  @override
+  String get errorTooManyRequests =>
+      'محاولات كثيرة جداً. انتظر قليلاً ثم حاول مرة أخرى.';
+
+  @override
+  String get errorServer => 'حدث خطأ في الخادم. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorServiceUnavailable =>
+      'الخدمة غير متاحة مؤقتاً. حاول مرة أخرى لاحقاً.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get invalidEmail => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String passwordTooShort(int min) {
+    return 'يجب ألا تقل كلمة المرور عن $min أحرف.';
+  }
+
+  @override
+  String get permissionNeededTitle => 'مطلوب إذن';
+
+  @override
+  String get permissionContinue => 'متابعة';
+
+  @override
+  String get notNow => 'ليس الآن';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String permissionBlockedBody(String reason) {
+    return '$reason\n\nهذا الإذن مُعطّل. افتح الإعدادات واسمح به للمتابعة.';
+  }
+
+  @override
+  String get cameraPermissionReason =>
+      'تُستخدم الكاميرا لالتقاط الصور التي ترفعها.';
+
+  @override
+  String get locationPermissionReason => 'يُستخدم موقعك لتتبّع رحلاتك.';
+
+  @override
+  String get backgroundLocationPermissionReason =>
+      'لمواصلة التتبّع عند إغلاق التطبيق، اختر \"السماح طوال الوقت\" في الشاشة التالية.';
+
+  @override
+  String get notificationPermissionReason =>
+      'يظهر إشعار أثناء تشغيل التتبّع حتى تكون على علم دائماً.';
+
+  @override
+  String get batteryOptimizationReason =>
+      'بعض الهواتف توقف التتبّع لتوفير البطارية. اسمح للتطبيق بالعمل دون قيود البطارية ليستمر التتبّع.';
+
+  @override
+  String get locationServiceOffTitle => 'الموقع مُغلق';
+
+  @override
+  String get locationServiceOffBody => 'شغّل موقع الهاتف (GPS) لبدء التتبّع.';
+
+  @override
+  String get locationTracking => 'تتبّع الموقع';
+
+  @override
+  String get trackingOn => 'التتبّع يعمل';
+
+  @override
+  String get trackingOff => 'التتبّع متوقف';
+
+  @override
+  String get trackingStartFailed => 'تعذّر بدء التتبّع. حاول مرة أخرى.';
+
+  @override
+  String lastLocation(String latitude, String longitude) {
+    return 'آخر موقع: $latitude، $longitude';
+  }
+
+  @override
+  String get trackingNotificationTitle => 'جارٍ تتبّع موقعك';
+
+  @override
+  String get trackingNotificationText =>
+      'تتم مشاركة موقعك أثناء تشغيل التتبّع.';
+
+  @override
+  String get uploads => 'الملفات المرفوعة';
+
+  @override
+  String get uploadFile => 'رفع ملفات';
+
+  @override
+  String get uploadWaiting => 'في انتظار الرفع';
+
+  @override
+  String uploadProgress(int percent, String sent, String total) {
+    return '$percent٪ · $sent من $total';
+  }
+
+  @override
+  String get uploadCompleted => 'تم الرفع';
+
+  @override
+  String get uploadFailed => 'فشل الرفع';
+
+  @override
+  String get uploadCancelled => 'تم إلغاء الرفع';
+
+  @override
+  String get uploadInterrupted => 'لم يكتمل: غادرت التطبيق قبل انتهاء الرفع.';
+
+  @override
+  String get uploadInterruptedTitle => 'لم يكتمل الرفع';
+
+  @override
+  String uploadInterruptedMessage(String name) {
+    return 'لم يتم رفع $name لأنك غادرت التطبيق. اضغط إعادة المحاولة لرفعه مرة أخرى.';
+  }
+
+  @override
+  String uploadsInterruptedMessage(int count) {
+    return 'لم يتم رفع $count ملفات لأنك غادرت التطبيق. اضغط إعادة المحاولة لرفعها مرة أخرى.';
+  }
+
+  @override
+  String get uploadPickAgain => 'اختر الملف مرة أخرى لرفعه.';
+
+  @override
+  String get uploadStalled =>
+      'توقف الرفع عن التقدّم. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get dismiss => 'إخفاء';
+
+  @override
+  String get cancelUpload => 'إلغاء الرفع';
+
+  @override
+  String get noUploads => 'لا توجد ملفات مرفوعة بعد.';
+
+  @override
+  String get viewPhoto => 'عرض الصورة';
+
+  @override
+  String get rotateLeft => 'تدوير لليسار';
+
+  @override
+  String get rotateRight => 'تدوير لليمين';
+
+  @override
+  String imageCounter(int index, int count) {
+    return '$index من $count';
+  }
+
+  @override
+  String get emailOrPhone => 'البريد الإلكتروني أو رقم الهاتف';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get createAccount => 'إنشاء حساب';
+
+  @override
+  String get phone => 'الهاتف';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get countryCode => 'رمز الدولة';
+
+  @override
+  String get invalidPhone => 'أدخل رقم هاتف صحيحاً.';
+
+  @override
+  String get invalidEmailOrPhone =>
+      'أدخل بريداً إلكترونياً أو رقم هاتف صحيحاً.';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get passwordsDontMatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get otpTitle => 'أدخل الرمز';
+
+  @override
+  String otpSentSms(int length) {
+    return 'أرسلنا رمزاً من $length أرقام برسالة نصية إلى';
+  }
+
+  @override
+  String otpSentWhatsApp(int length) {
+    return 'أرسلنا رمزاً من $length أرقام عبر واتساب إلى';
+  }
+
+  @override
+  String otpSentEmail(int length) {
+    return 'أرسلنا رمزاً من $length أرقام بالبريد الإلكتروني إلى';
+  }
+
+  @override
+  String get otpChannelSms => 'رسالة نصية';
+
+  @override
+  String get otpChannelWhatsApp => 'واتساب';
+
+  @override
+  String get otpChannelEmail => 'البريد الإلكتروني';
+
+  @override
+  String sendByInstead(String channel) {
+    return 'أرسل عبر $channel بدلاً من ذلك';
+  }
+
+  @override
+  String resendCodeIn(String time) {
+    return 'إعادة إرسال الرمز بعد $time';
+  }
+
+  @override
+  String get resendCode => 'إعادة إرسال الرمز';
+
+  @override
+  String get otpResent => 'تم إرسال رمز جديد.';
+
+  @override
+  String get otpInvalid =>
+      'الرمز غير صحيح أو انتهت صلاحيته. تحقّق منه وحاول مرة أخرى.';
+
+  @override
+  String get verify => 'تحقّق';
+
+  @override
+  String get change => 'تغيير';
+
+  @override
+  String demoOtpHint(String code) {
+    return 'رمز تجريبي: $code';
+  }
+
+  @override
+  String get forgotPasswordTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get forgotPasswordBody =>
+      'أدخل البريد الإلكتروني أو رقم الهاتف الخاص بحسابك. سنرسل لك رمزاً.';
+
+  @override
+  String get sendCodeTo => 'سنرسل رمزاً إلى:';
+
+  @override
+  String get useAnotherContact => 'استخدام بريد إلكتروني أو رقم هاتف آخر';
+
+  @override
+  String get useSavedContact => 'استخدام بريد إلكتروني أو رقم محفوظ';
+
+  @override
+  String get sendCode => 'إرسال الرمز';
+
+  @override
+  String get newPasswordTitle => 'اختر كلمة مرور جديدة';
+
+  @override
+  String get newPasswordBody => 'يجب أن تختلف كلمة المرور الجديدة عن القديمة.';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get savePassword => 'حفظ كلمة المرور';
+
+  @override
+  String get passwordChanged =>
+      'تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.';
+
+  @override
+  String get biometricLogin => 'تسجيل الدخول بالبصمة';
+
+  @override
+  String get biometricSettingTitle => 'الدخول بالبصمة وقفل التطبيق';
+
+  @override
+  String get biometricSettingBody =>
+      'استخدم بصمة الإصبع أو الوجه لتسجيل الدخول ولفتح التطبيق.';
+
+  @override
+  String get biometricPromptTitle => 'تأكيد هويتك';
+
+  @override
+  String get appLocked => 'التطبيق مقفل';
+
+  @override
+  String get appLockedBody =>
+      'استخدم بصمة الإصبع أو الوجه للمتابعة من حيث توقفت.';
+
+  @override
+  String get unlock => 'فتح القفل';
+
+  @override
+  String get usePasswordInstead => 'تسجيل الدخول بكلمة المرور بدلاً من ذلك';
+
+  @override
+  String get biometricChangedTitle => 'تغيّرت البصمات';
+
+  @override
+  String get biometricChangedBody =>
+      'تغيّرت بصمات الإصبع أو الوجه على هذا الهاتف. حفاظاً على أمانك، تم إيقاف الدخول بالبصمة. سجّل الدخول بكلمة المرور ثم فعّله مرة أخرى.';
+
+  @override
+  String get biometricRevoked =>
+      'الدخول بالبصمة لم يعد صالحاً. سجّل الدخول بكلمة المرور ثم فعّله مرة أخرى.';
+
+  @override
+  String get biometricNotEnrolled =>
+      'أضف بصمة إصبع أو وجه من إعدادات الهاتف أولاً.';
+
+  @override
+  String get biometricFailed =>
+      'لم ينجح التحقق بالبصمة. حاول مرة أخرى أو استخدم كلمة المرور.';
+
+  @override
+  String get biometricTurnedOn => 'تم تفعيل الدخول بالبصمة.';
+
+  @override
+  String get forgotPasswordLinkBody =>
+      'أدخل البريد الإلكتروني أو رقم الهاتف الخاص بحسابك. سنرسل لك رابطاً لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get sendLinkTo => 'سنرسل رابط إعادة التعيين إلى:';
+
+  @override
+  String get sendLink => 'إرسال الرابط';
+
+  @override
+  String get usePhoneForCode =>
+      'تُرسل الرموز إلى أرقام الهاتف فقط. أدخل رقم هاتفك.';
+
+  @override
+  String get useEmailForCode =>
+      'تُرسل الرموز بالبريد الإلكتروني فقط. أدخل بريدك.';
+
+  @override
+  String get resetLinkSentTitle => 'تفقّد رسائلك';
+
+  @override
+  String get resetLinkSentBody =>
+      'إذا كان هناك حساب، فقد أرسلنا رابطاً لإعادة تعيين كلمة المرور إلى:';
+
+  @override
+  String get backToLogin => 'العودة لتسجيل الدخول';
+
+  @override
+  String get justNow => 'الآن';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get tomorrow => 'غداً';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يوم',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'خلال $count دقيقة',
+      few: 'خلال $count دقائق',
+      two: 'خلال دقيقتين',
+      one: 'خلال دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'خلال $count ساعة',
+      few: 'خلال $count ساعات',
+      two: 'خلال ساعتين',
+      one: 'خلال ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'خلال $count يوم',
+      few: 'خلال $count أيام',
+      two: 'خلال يومين',
+      one: 'خلال يوم',
+    );
+    return '$_temp0';
   }
 }

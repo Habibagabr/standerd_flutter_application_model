@@ -5,10 +5,14 @@ import '../../../../core/cubits/main_app_cubit/main_app_cubit.dart';
 import '../../../../core/cubits/main_app_cubit/main_app_state.dart';
 import '../../../../core/extensions/localization_extension.dart';
 import '../../../../core/theme/theme.dart';
-import '../../../auth/data/auth_session.dart';
-import '../widgets/core_widgets_demo.dart';
-import '../widgets/paginated_list_demo.dart';
+import '../../../../core/widgets/app_segmented_tile_btn.dart';
+import '../../../../core/widgets/app_switch.dart';
+import '../../../auth/cubit/auth_cubit.dart';
+import '../../../biometric/ui/biometric_setting_tile.dart';
+import '../widgets/user_header.dart';
 
+/// The app's home: who is logged in, the app settings and logout. A
+/// starting point for each project's own home.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -21,37 +25,36 @@ class HomeScreen extends StatelessWidget {
       body: ListView(
         padding: screenPadding(),
         children: [
+          const UserHeader(),
+          AppGaps.verticalLg,
           BlocBuilder<MainAppCubit, MainAppState>(
             builder: (context, state) => Column(
               children: [
-                SwitchListTile(
-                  title: Text(context.tr.darkMode),
+                AppSwitch(
+                  title: context.tr.darkMode,
                   value: state.isDarkMode,
                   onChanged: cubit.setDarkMode,
                 ),
                 AppGaps.verticalSm,
-                ListTile(
+                AppSegmentedTileBtn(
                   title: Text(context.tr.language),
-                  trailing: SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'en', label: Text('English')),
-                      ButtonSegment(value: 'ar', label: Text('العربية')),
-                    ],
-                    selected: {state.languageCode},
-                    onSelectionChanged: (codes) =>
-                        cubit.changeLanguage(codes.first),
-                  ),
+                  value: const [
+                    ButtonSegment(value: 'en', label: Text('English')),
+                    ButtonSegment(value: 'ar', label: Text('العربية')),
+                  ],
+                  onChanged: (String value) {
+                    cubit.changeLanguage(value);
+                  },
+                  selected: state.languageCode,
                 ),
               ],
             ),
           ),
-          AppGaps.verticalLg,
-          const CoreWidgetsDemo(),
-          AppGaps.verticalLg,
-          const PaginatedListDemo(),
+          AppGaps.verticalSm,
+          const BiometricSettingTile(),
           AppGaps.verticalLg,
           OutlinedButton.icon(
-            onPressed: () => AuthSession.logOut(context),
+            onPressed: () => context.read<AuthCubit>().logout(),
             icon: const Icon(Icons.logout_rounded),
             label: Text(context.tr.logout),
           ),

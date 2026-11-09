@@ -12,6 +12,24 @@
   "language": "Language",
   "darkMode": "Dark mode",
   "logout": "Logout",
+  "helloUser": "Hello, {name}",
+  "@helloUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userRole": "Role: {role}",
+  "@userRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPanel": "Admin panel",
+  "adminPanelBody": "Only admins can see this card.",
   "skip": "Skip",
   "next": "Next",
   "getStarted": "Get started",
@@ -21,11 +39,6 @@
   "onboardingBody2": "Keep track of your work and find it again in seconds.",
   "onboardingTitle3": "Get notified",
   "onboardingBody3": "Get updates the moment something changes.",
-  "country": "Country",
-  "typeToSearch": "Type to search",
-  "openShortSheet": "Open short sheet",
-  "openLongSheet": "Open long sheet",
-  "shortSheetBody": "This sheet is only as tall as its content. Tap outside or drag it down to close it.",
   "close": "Close",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
@@ -49,20 +62,275 @@
   "timeoutMessage": "The server did not answer in time. Please try again.",
   "unauthorizedTitle": "Session expired",
   "unauthorizedMessage": "Please log in again to continue.",
-  "showSuccess": "Show success",
-  "showError": "Show error",
-  "demoSuccessMessage": "Your changes were saved.",
-  "demoErrorMessage": "Your changes could not be saved.",
-  "openDialog": "Open pop-up",
-  "dialogTitle": "Save changes?",
-  "dialogBody": "Your changes will be saved to your account.",
-  "screenStates": "Screen states",
   "loadMoreFailed": "Could not load more.",
-  "paginatedList": "Paginated list (pull down to refresh)",
-  "itemNumber": "Item {number}",
-  "@itemNumber": {
+  "fieldRequired": "This field is required.",
+  "errorNoInternet": "No internet connection. Check your connection and try again.",
+  "errorTimeout": "The server is taking too long to respond. Please try again.",
+  "errorBadCertificate": "The connection is not secure. Please try again later.",
+  "errorCancelled": "The request was cancelled.",
+  "errorBadRequest": "The request was not valid. Please check your data.",
+  "errorUnauthorized": "Your session has ended. Please log in again.",
+  "errorInvalidCredentials": "Wrong email or password.",
+  "errorForbidden": "You do not have permission to do this.",
+  "errorNotFound": "What you are looking for was not found.",
+  "errorConflict": "This already exists.",
+  "errorValidation": "Some of the data you entered is not valid.",
+  "errorTooManyRequests": "Too many attempts. Please wait a moment and try again.",
+  "errorServer": "Something went wrong on the server. Please try again later.",
+  "errorServiceUnavailable": "The service is temporarily unavailable. Please try again later.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "invalidEmail": "Enter a valid email address.",
+  "passwordTooShort": "Password must be at least {min} characters.",
+  "@passwordTooShort": {
     "placeholders": {
-      "number": {"type": "int"}
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "permissionNeededTitle": "Permission needed",
+  "permissionContinue": "Continue",
+  "notNow": "Not now",
+  "openSettings": "Open settings",
+  "permissionBlockedBody": "{reason}\n\nThis permission is turned off. Open Settings and allow it to continue.",
+  "@permissionBlockedBody": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraPermissionReason": "The camera is used to take the photos you upload.",
+  "locationPermissionReason": "Your location is used to track your trips.",
+  "backgroundLocationPermissionReason": "To keep tracking when the app is closed, choose \"Allow all the time\" on the next screen.",
+  "notificationPermissionReason": "A notification shows while tracking is on, so you always know.",
+  "batteryOptimizationReason": "Some phones stop tracking to save battery. Allow the app to run without battery restrictions so tracking keeps working.",
+  "locationServiceOffTitle": "Location is off",
+  "locationServiceOffBody": "Turn on your phone location (GPS) to start tracking.",
+  "locationTracking": "Location tracking",
+  "trackingOn": "Tracking is on",
+  "trackingOff": "Tracking is off",
+  "trackingStartFailed": "Tracking could not start. Try again.",
+  "lastLocation": "Last location: {latitude}, {longitude}",
+  "@lastLocation": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "trackingNotificationTitle": "Tracking your location",
+  "trackingNotificationText": "Your location is shared while tracking is on.",
+  "uploads": "Uploads",
+  "uploadFile": "Upload files",
+  "uploadWaiting": "Waiting to upload",
+  "uploadProgress": "{percent}% · {sent} of {total}",
+  "@uploadProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "sent": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadCompleted": "Uploaded",
+  "uploadFailed": "Upload failed",
+  "uploadCancelled": "Upload cancelled",
+  "uploadInterrupted": "Not completed: you left the app before it finished.",
+  "uploadInterruptedTitle": "Upload not completed",
+  "uploadInterruptedMessage": "{name} was not uploaded because you left the app. Tap Retry to upload it again.",
+  "@uploadInterruptedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uploadsInterruptedMessage": "{count} files were not uploaded because you left the app. Tap Retry to upload them again.",
+  "@uploadsInterruptedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uploadPickAgain": "Pick the file again to upload it.",
+  "uploadStalled": "The upload stopped making progress. Check your connection and try again.",
+  "dismiss": "Dismiss",
+  "cancelUpload": "Cancel upload",
+  "noUploads": "No uploads yet.",
+  "viewPhoto": "View photo",
+  "rotateLeft": "Rotate left",
+  "rotateRight": "Rotate right",
+  "imageCounter": "{index} of {count}",
+  "@imageCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emailOrPhone": "Email or phone number",
+  "forgotPassword": "Forgot password?",
+  "createAccount": "Create account",
+  "phone": "Phone",
+  "phoneNumber": "Phone number",
+  "countryCode": "Country code",
+  "invalidPhone": "Enter a valid phone number.",
+  "invalidEmailOrPhone": "Enter a valid email or phone number.",
+  "confirmPassword": "Confirm password",
+  "passwordsDontMatch": "The passwords do not match.",
+  "otpTitle": "Enter the code",
+  "otpSentSms": "We sent a {length}-digit code by SMS to",
+  "@otpSentSms": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "otpSentWhatsApp": "We sent a {length}-digit code by WhatsApp to",
+  "@otpSentWhatsApp": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "otpSentEmail": "We sent a {length}-digit code by email to",
+  "@otpSentEmail": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "otpChannelSms": "SMS",
+  "otpChannelWhatsApp": "WhatsApp",
+  "otpChannelEmail": "Email",
+  "sendByInstead": "Send by {channel} instead",
+  "@sendByInstead": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCodeIn": "Resend code in {time}",
+  "@resendCodeIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "otpResent": "A new code was sent.",
+  "otpInvalid": "The code is wrong or has expired. Check it and try again.",
+  "verify": "Verify",
+  "change": "Change",
+  "demoOtpHint": "Demo code: {code}",
+  "@demoOtpHint": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPasswordTitle": "Reset your password",
+  "forgotPasswordBody": "Enter your account's email or phone number. We'll send you a code.",
+  "sendCodeTo": "We will send a code to:",
+  "useAnotherContact": "Use another email or phone number",
+  "useSavedContact": "Use a saved email or phone number",
+  "sendCode": "Send code",
+  "newPasswordTitle": "Choose a new password",
+  "newPasswordBody": "Your new password must be different from the old one.",
+  "newPassword": "New password",
+  "savePassword": "Save password",
+  "passwordChanged": "Your password was changed. Log in with the new one.",
+  "biometricLogin": "Log in with biometrics",
+  "biometricSettingTitle": "Biometric login and app lock",
+  "biometricSettingBody": "Use your fingerprint or face to log in and to open the app.",
+  "biometricPromptTitle": "Confirm it's you",
+  "appLocked": "The app is locked",
+  "appLockedBody": "Use your fingerprint or face to continue where you left off.",
+  "unlock": "Unlock",
+  "usePasswordInstead": "Log in with your password instead",
+  "biometricChangedTitle": "Biometrics changed",
+  "biometricChangedBody": "The fingerprints or faces on this phone have changed. For your security, biometric login was turned off. Log in with your password, then turn it on again.",
+  "biometricRevoked": "Biometric login is no longer valid. Log in with your password and turn it on again.",
+  "biometricNotEnrolled": "Set up a fingerprint or face in your phone's settings first.",
+  "biometricFailed": "The biometric check did not work. Try again, or use your password.",
+  "biometricTurnedOn": "Biometric login is on.",
+  "forgotPasswordLinkBody": "Enter your account's email or phone number. We'll send you a link to reset your password.",
+  "sendLinkTo": "We will send a reset link to:",
+  "sendLink": "Send link",
+  "usePhoneForCode": "Codes are sent to phone numbers only. Enter your phone number.",
+  "useEmailForCode": "Codes are sent by email only. Enter your email.",
+  "resetLinkSentTitle": "Check your messages",
+  "resetLinkSentBody": "If an account exists, we sent a link to reset your password to:",
+  "backToLogin": "Back to login",
+  "justNow": "Just now",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "tomorrow": "Tomorrow",
+  "minutesAgo": "{count, plural, =1{a minute ago} other{{count} minutes ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count, plural, =1{an hour ago} other{{count} hours ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count, plural, =1{a day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inMinutes": "{count, plural, =1{in a minute} other{in {count} minutes}}",
+  "@inMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inHours": "{count, plural, =1{in an hour} other{in {count} hours}}",
+  "@inHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inDays": "{count, plural, =1{in a day} other{in {count} days}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

@@ -6,28 +6,6 @@ import '../theme/theme.dart';
 import 'states/app_state_type.dart';
 import 'states/app_state_view.dart';
 
-/// The app's list, with two features you switch on:
-///
-/// * [isPaginatedList]: when the user nears the bottom, [onLoadMore] is called
-///   to fetch the next page, with a spinner under the last item. Stops when
-///   [hasMore] is false. If [onLoadMore] throws, a Retry row replaces the
-///   spinner.
-/// * [isRefreshable]: pulling down from the top calls [onRefresh].
-///
-/// Both start off (false). The list does not keep the items: hold them in
-/// your cubit, add the new page in [onLoadMore], and pass the longer list.
-///
-/// ```dart
-/// AppList<Order>(
-///   items: state.orders,
-///   itemBuilder: (context, order, index) => OrderTile(order),
-///   isPaginatedList: true,
-///   hasMore: state.hasMore,
-///   onLoadMore: cubit.loadNextPage,
-///   isRefreshable: true,
-///   onRefresh: cubit.refresh,
-/// )
-/// ```
 class AppList<T> extends StatefulWidget {
   const AppList({
     super.key,

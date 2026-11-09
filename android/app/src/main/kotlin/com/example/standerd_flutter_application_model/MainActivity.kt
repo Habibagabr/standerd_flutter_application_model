@@ -1,5 +1,6 @@
 package com.example.standerd_flutter_application_model
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// A FragmentActivity: the biometric prompt is a fragment.
+class MainActivity : FlutterFragmentActivity()

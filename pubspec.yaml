@@ -40,6 +40,29 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   toastification: ^3.2.2
+  get_it: ^9.3.0
+  freezed_annotation: ^3.1.0
+  dio: ^5.11.1
+  json_annotation: ^4.12.0
+  flutter_secure_storage: ^11.2.0
+  connectivity_plus: ^7.3.2
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1
+  firebase_crashlytics: ^6.0.1
+  app_permissions:
+    path: packages/app_permissions
+  app_camera:
+    path: packages/app_camera
+  app_location:
+    path: packages/app_location
+  app_upload:
+    path: packages/app_upload
+  pinput: ^5.0.1
+  smart_auth: ^3.2.0
+  biometric_storage: ^6.0.0-dev.7
+  crypto: ^3.0.8
+  cached_network_image: ^4.0.6
+  flutter_cache_manager: ^3.5.0
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +75,9 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   shared_preferences_platform_interface: ^2.4.2
+  freezed: ^4.0.3
+  build_runner: ^2.17.1
+  json_serializable: ^6.15.2
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
