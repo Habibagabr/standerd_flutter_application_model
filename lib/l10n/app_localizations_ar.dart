@@ -645,4 +645,277 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get stageDraft => 'مسودة';
+
+  @override
+  String get stageNotSynced => 'لم تُزامن';
+
+  @override
+  String get stageReturned => 'مُعادة';
+
+  @override
+  String get stageInReview => 'في المراجعة';
+
+  @override
+  String get stageFirstWarning => 'الإنذار الأول';
+
+  @override
+  String get stageSecondWarning => 'الإنذار الثاني';
+
+  @override
+  String get stageCutOff => 'القطع ورفع العداد';
+
+  @override
+  String get stageLegalAffairs => 'الشئون القانونية';
+
+  @override
+  String get stageReconciled => 'تم التصالح';
+
+  @override
+  String get stageRemoval => 'الإزالة';
+
+  @override
+  String get taskAssigned => 'مسندة';
+
+  @override
+  String get taskUnassigned => 'بدون مسؤول';
+
+  @override
+  String get taskDelivered => 'تم التسليم';
+
+  @override
+  String get taskExecuted => 'نُفذت';
+
+  @override
+  String get taskCutOff => 'تم القطع';
+
+  @override
+  String get taskRemoved => 'أُزيلت';
+
+  @override
+  String get taskFailed => 'تعذّر';
+
+  @override
+  String get taskOverdue => 'متأخرة';
+
+  @override
+  String get syncPending => 'في الانتظار';
+
+  @override
+  String get syncRejected => 'مرفوضة';
+
+  @override
+  String get syncSent => 'تم الإرسال';
+
+  @override
+  String get categoryEncroachment => 'تعدي';
+
+  @override
+  String get createEncroachment => 'إنشاء تعدي';
+
+  @override
+  String get createContractViolation => 'إنشاء مخالفة';
+
+  @override
+  String get categoryContractViolation => 'مخالفة';
+
+  @override
+  String get dueToday => 'باقي اليوم';
+
+  @override
+  String dueOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخرة $count يومًا',
+      few: 'متأخرة $count أيام',
+      two: 'متأخرة يومين',
+      one: 'متأخرة يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dueRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متبق $count يومًا',
+      few: 'متبق $count أيام',
+      two: 'متبق يومان',
+      one: 'متبق يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get navMyViolations => 'مخالفاتي';
+
+  @override
+  String get navViolations => 'المخالفات';
+
+  @override
+  String get navRequests => 'الطلبات';
+
+  @override
+  String get navSync => 'المزامنة';
+
+  @override
+  String get navAccount => 'حسابي';
+
+  @override
+  String get roleRegistrar => 'مسجل المخالفات والخلسات';
+
+  @override
+  String get roleReviewer => 'مراجع ومعتمد المخالفات';
+
+  @override
+  String get roleWarningDeliverer => 'مسلم الإنذار الأول والثاني';
+
+  @override
+  String get roleCutOffTeam => 'فريق القطع ورفع العداد';
+
+  @override
+  String get roleRemovalTeam => 'فريق الإزالة';
+
+  @override
+  String get roleInspector => 'القائم بالمعاينة';
+
+  @override
+  String get roleBranchSupervisor => 'مشرف الفرع';
+
+  @override
+  String roleScreenTag(String role) {
+    return 'شاشة $role';
+  }
+
+  @override
+  String wizardStep(int current, int total, String title) {
+    return 'الخطوة $current من $total: $title';
+  }
+
+  @override
+  String get draftSavedOnDevice => 'مسودة محفوظة على الجهاز';
+
+  @override
+  String get capturePhoto => 'التقاط';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get signHere => 'وقّع هنا';
+
+  @override
+  String get clearSignature => 'مسح';
+
+  @override
+  String get refuseSignature => 'رفض التوقيع';
+
+  @override
+  String get geoLocation => 'الموقع الجغرافي';
+
+  @override
+  String geoAccuracy(int meters) {
+    return 'الدقة ± $meters م';
+  }
+
+  @override
+  String get refresh => 'تحديث';
+
+  @override
+  String get appName => 'تطبيق العمل الميداني';
+
+  @override
+  String get appSubtitle => 'منظومة المخالفات والمعاينات';
+
+  @override
+  String get loginWelcome => 'سجّل الدخول بحساب العمل الخاص بك';
+
+  @override
+  String get loginAccountsNote =>
+      'الحسابات تُنشأ من إدارة النظام. إذا لم يكن لديك حساب، تواصل مع مشرفك.';
+
+  @override
+  String get noAppRole =>
+      'حسابك ليس له دور في التطبيق الميداني. تواصل مع مشرفك.';
+
+  @override
+  String branchName(String name) {
+    return 'فرع $name';
+  }
+
+  @override
+  String get encroachmentSubtitle => 'خلسة مياه أو خلسة صرف صحي';
+
+  @override
+  String get contractViolationTitle => 'مخالفة شروط تعاقد';
+
+  @override
+  String get contractViolationSubtitle =>
+      'العداد والنشاط والتوصيلات والأدوار · 10 أنواع';
+
+  @override
+  String get pendingSync => 'منتظرة مزامنة';
+
+  @override
+  String get returnedViolations => 'المعاد توجيهها';
+
+  @override
+  String get draftViolations => 'المسودات';
+
+  @override
+  String get allMyViolations => 'كل مخالفاتي';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get registrarSearchHint =>
+      'ابحث برقم الاشتراك أو رقم المخالفة أو امسح الباركود';
+
+  @override
+  String returnReasonLabel(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String draftStepLabel(int step, int total) {
+    return 'الخطوة $step من $total · محفوظة على الجهاز';
+  }
+
+  @override
+  String subscriptionLabel(String number) {
+    return 'اشتراك $number';
+  }
+
+  @override
+  String get noItems => 'لا يوجد';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterContractViolations => 'مخالفات';
+
+  @override
+  String get filterDrafts => 'مسودات';
+
+  @override
+  String get filterPaid => 'دُفعت';
+
+  @override
+  String get kpiEncroachments => 'خلسات';
+
+  @override
+  String get returnedFromReview => 'مُعادة من المراجعة (إعادة توجيه)';
+
+  @override
+  String get completedViolations => 'مخالفاتي التامة';
+
+  @override
+  String get myViolationsSearchHint =>
+      'ابحث في مخالفاتك برقم المخالفة أو اسم المخالف';
 }

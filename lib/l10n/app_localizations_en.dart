@@ -643,4 +643,273 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get stageDraft => 'Draft';
+
+  @override
+  String get stageNotSynced => 'Not synced';
+
+  @override
+  String get stageReturned => 'Returned';
+
+  @override
+  String get stageInReview => 'In review';
+
+  @override
+  String get stageFirstWarning => 'First warning';
+
+  @override
+  String get stageSecondWarning => 'Second warning';
+
+  @override
+  String get stageCutOff => 'Cut-off & meter removal';
+
+  @override
+  String get stageLegalAffairs => 'Legal affairs';
+
+  @override
+  String get stageReconciled => 'Reconciled';
+
+  @override
+  String get stageRemoval => 'Removal';
+
+  @override
+  String get taskAssigned => 'Assigned';
+
+  @override
+  String get taskUnassigned => 'Unassigned';
+
+  @override
+  String get taskDelivered => 'Delivered';
+
+  @override
+  String get taskExecuted => 'Done';
+
+  @override
+  String get taskCutOff => 'Cut off';
+
+  @override
+  String get taskRemoved => 'Removed';
+
+  @override
+  String get taskFailed => 'Not possible';
+
+  @override
+  String get taskOverdue => 'Overdue';
+
+  @override
+  String get syncPending => 'Pending';
+
+  @override
+  String get syncRejected => 'Rejected';
+
+  @override
+  String get syncSent => 'Sent';
+
+  @override
+  String get categoryEncroachment => 'Encroachment';
+
+  @override
+  String get createEncroachment => 'create encroachment';
+
+  @override
+  String get createContractViolation => 'create Violation';
+
+  @override
+  String get categoryContractViolation => 'Violation';
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String dueOverdue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dueRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get navMyViolations => 'My violations';
+
+  @override
+  String get navViolations => 'Violations';
+
+  @override
+  String get navRequests => 'Requests';
+
+  @override
+  String get navSync => 'Sync';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String get roleRegistrar => 'Violations & stealth registrar';
+
+  @override
+  String get roleReviewer => 'Violations reviewer & approver';
+
+  @override
+  String get roleWarningDeliverer => 'First & second warning deliverer';
+
+  @override
+  String get roleCutOffTeam => 'Cut-off & meter removal team';
+
+  @override
+  String get roleRemovalTeam => 'Removal team';
+
+  @override
+  String get roleInspector => 'Inspector';
+
+  @override
+  String get roleBranchSupervisor => 'Branch supervisor';
+
+  @override
+  String roleScreenTag(String role) {
+    return '$role screen';
+  }
+
+  @override
+  String wizardStep(int current, int total, String title) {
+    return 'Step $current of $total: $title';
+  }
+
+  @override
+  String get draftSavedOnDevice => 'Draft saved on device';
+
+  @override
+  String get capturePhoto => 'Capture';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get signHere => 'Sign here';
+
+  @override
+  String get clearSignature => 'Clear';
+
+  @override
+  String get refuseSignature => 'Refused to sign';
+
+  @override
+  String get geoLocation => 'Geographic location';
+
+  @override
+  String geoAccuracy(int meters) {
+    return 'accuracy ± $meters m';
+  }
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get appName => 'Field Work App';
+
+  @override
+  String get appSubtitle => 'Violations & inspections system';
+
+  @override
+  String get loginWelcome => 'Log in with your work account';
+
+  @override
+  String get loginAccountsNote =>
+      'Accounts are created by the system administrator. If you don\'t have one, contact your supervisor.';
+
+  @override
+  String get noAppRole =>
+      'Your account has no role in the field app. Contact your supervisor.';
+
+  @override
+  String branchName(String name) {
+    return '$name branch';
+  }
+
+  @override
+  String get encroachmentSubtitle => 'Water or sewage stealth connection';
+
+  @override
+  String get contractViolationTitle => 'Contract terms violation';
+
+  @override
+  String get contractViolationSubtitle =>
+      'Meter, activity, connections and floors · 10 types';
+
+  @override
+  String get pendingSync => 'Waiting to sync';
+
+  @override
+  String get returnedViolations => 'Returned for correction';
+
+  @override
+  String get draftViolations => 'Drafts';
+
+  @override
+  String get allMyViolations => 'All my violations';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get registrarSearchHint =>
+      'Search by subscription or violation number, or scan the barcode';
+
+  @override
+  String returnReasonLabel(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String draftStepLabel(int step, int total) {
+    return 'Step $step of $total · saved on device';
+  }
+
+  @override
+  String subscriptionLabel(String number) {
+    return 'Subscription $number';
+  }
+
+  @override
+  String get noItems => 'Nothing here';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterContractViolations => 'Violations';
+
+  @override
+  String get filterDrafts => 'Drafts';
+
+  @override
+  String get filterPaid => 'Paid';
+
+  @override
+  String get kpiEncroachments => 'Encroachments';
+
+  @override
+  String get returnedFromReview => 'Returned from review';
+
+  @override
+  String get completedViolations => 'My completed violations';
+
+  @override
+  String get myViolationsSearchHint =>
+      'Search your violations by number or offender name';
 }

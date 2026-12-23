@@ -10,7 +10,7 @@ import '../../data/models/user_data.dart';
 ///
 /// ```dart
 /// RoleGate(
-///   roles: const {UserRole.admin, UserRole.manager},
+///   roles: const {UserRole.reviewer, UserRole.branchSupervisor},
 ///   child: const ApproveButton(),
 /// )
 /// ```

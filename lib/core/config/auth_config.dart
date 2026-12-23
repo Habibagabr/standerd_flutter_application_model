@@ -40,7 +40,7 @@ enum SmsAutofill {
 @immutable
 class AuthConfig {
   const AuthConfig({
-    this.signupEnabled = true,
+    this.signupEnabled = false,
     this.signupVerification = SignupVerification.otp,
     this.forgotPasswordEnabled = true,
     this.forgotPasswordMethod = ForgotPasswordMethod.otp,
@@ -48,13 +48,15 @@ class AuthConfig {
     this.smsAutofill = SmsAutofill.userConsent,
   });
 
-  /// Everything on, as before the switches existed.
+  /// Login only: sign-up stays off unless an env turns it on. A run
+  /// without `--dart-define-from-file` (or a missing key) must not open
+  /// account creation by mistake.
   static const AuthConfig defaults = AuthConfig();
 
   factory AuthConfig.fromEnvironment() => AuthConfig.fromValues(
     signupEnabled: const bool.fromEnvironment(
       'signupEnabled',
-      defaultValue: true,
+      defaultValue: false,
     ),
     signupVerification: const String.fromEnvironment(
       'signupVerification',
@@ -80,7 +82,7 @@ class AuthConfig {
 
   factory AuthConfig.fromJson(Map<String, dynamic> json) =>
       AuthConfig.fromValues(
-        signupEnabled: json['signupEnabled'] as bool? ?? true,
+        signupEnabled: json['signupEnabled'] as bool? ?? false,
         signupVerification: json['signupVerification'] as String? ?? 'otp',
         forgotPasswordEnabled: json['forgotPasswordEnabled'] as bool? ?? true,
         forgotPasswordMethod: json['forgotPasswordMethod'] as String? ?? 'otp',

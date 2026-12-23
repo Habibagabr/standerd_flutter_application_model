@@ -1,0 +1,1 @@
+enum ViolationCategory { encroachment, contractViolation }

@@ -1141,6 +1141,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{in a day} other{in {count} days}}'**
   String inDays(int count);
+
+  /// No description provided for @stageDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get stageDraft;
+
+  /// No description provided for @stageNotSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced'**
+  String get stageNotSynced;
+
+  /// No description provided for @stageReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get stageReturned;
+
+  /// No description provided for @stageInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get stageInReview;
+
+  /// No description provided for @stageFirstWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'First warning'**
+  String get stageFirstWarning;
+
+  /// No description provided for @stageSecondWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Second warning'**
+  String get stageSecondWarning;
+
+  /// No description provided for @stageCutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut-off & meter removal'**
+  String get stageCutOff;
+
+  /// No description provided for @stageLegalAffairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal affairs'**
+  String get stageLegalAffairs;
+
+  /// No description provided for @stageReconciled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciled'**
+  String get stageReconciled;
+
+  /// No description provided for @stageRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Removal'**
+  String get stageRemoval;
+
+  /// No description provided for @taskAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get taskAssigned;
+
+  /// No description provided for @taskUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get taskUnassigned;
+
+  /// No description provided for @taskDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get taskDelivered;
+
+  /// No description provided for @taskExecuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskExecuted;
+
+  /// No description provided for @taskCutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut off'**
+  String get taskCutOff;
+
+  /// No description provided for @taskRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get taskRemoved;
+
+  /// No description provided for @taskFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not possible'**
+  String get taskFailed;
+
+  /// No description provided for @taskOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get taskOverdue;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get syncPending;
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get syncRejected;
+
+  /// No description provided for @syncSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get syncSent;
+
+  /// No description provided for @categoryEncroachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Encroachment'**
+  String get categoryEncroachment;
+
+  /// No description provided for @createEncroachment.
+  ///
+  /// In en, this message translates to:
+  /// **'create encroachment'**
+  String get createEncroachment;
+
+  /// No description provided for @createContractViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'create Violation'**
+  String get createContractViolation;
+
+  /// No description provided for @categoryContractViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Violation'**
+  String get categoryContractViolation;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// No description provided for @dueOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String dueOverdue(int count);
+
+  /// No description provided for @dueRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
+  String dueRemaining(int count);
+
+  /// No description provided for @navMyViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'My violations'**
+  String get navMyViolations;
+
+  /// No description provided for @navViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'Violations'**
+  String get navViolations;
+
+  /// No description provided for @navRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get navRequests;
+
+  /// No description provided for @navSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get navSync;
+
+  /// No description provided for @navAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get navAccount;
+
+  /// No description provided for @roleRegistrar.
+  ///
+  /// In en, this message translates to:
+  /// **'Violations & stealth registrar'**
+  String get roleRegistrar;
+
+  /// No description provided for @roleReviewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Violations reviewer & approver'**
+  String get roleReviewer;
+
+  /// No description provided for @roleWarningDeliverer.
+  ///
+  /// In en, this message translates to:
+  /// **'First & second warning deliverer'**
+  String get roleWarningDeliverer;
+
+  /// No description provided for @roleCutOffTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut-off & meter removal team'**
+  String get roleCutOffTeam;
+
+  /// No description provided for @roleRemovalTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Removal team'**
+  String get roleRemovalTeam;
+
+  /// No description provided for @roleInspector.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspector'**
+  String get roleInspector;
+
+  /// No description provided for @roleBranchSupervisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch supervisor'**
+  String get roleBranchSupervisor;
+
+  /// No description provided for @roleScreenTag.
+  ///
+  /// In en, this message translates to:
+  /// **'{role} screen'**
+  String roleScreenTag(String role);
+
+  /// No description provided for @wizardStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}: {title}'**
+  String wizardStep(int current, int total, String title);
+
+  /// No description provided for @draftSavedOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved on device'**
+  String get draftSavedOnDevice;
+
+  /// No description provided for @capturePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get capturePhoto;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @signHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign here'**
+  String get signHere;
+
+  /// No description provided for @clearSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSignature;
+
+  /// No description provided for @refuseSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused to sign'**
+  String get refuseSignature;
+
+  /// No description provided for @geoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Geographic location'**
+  String get geoLocation;
+
+  /// No description provided for @geoAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'accuracy ± {meters} m'**
+  String geoAccuracy(int meters);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Work App'**
+  String get appName;
+
+  /// No description provided for @appSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Violations & inspections system'**
+  String get appSubtitle;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with your work account'**
+  String get loginWelcome;
+
+  /// No description provided for @loginAccountsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts are created by the system administrator. If you don\'t have one, contact your supervisor.'**
+  String get loginAccountsNote;
+
+  /// No description provided for @noAppRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no role in the field app. Contact your supervisor.'**
+  String get noAppRole;
+
+  /// No description provided for @branchName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} branch'**
+  String branchName(String name);
+
+  /// No description provided for @encroachmentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Water or sewage stealth connection'**
+  String get encroachmentSubtitle;
+
+  /// No description provided for @contractViolationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract terms violation'**
+  String get contractViolationTitle;
+
+  /// No description provided for @contractViolationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter, activity, connections and floors · 10 types'**
+  String get contractViolationSubtitle;
+
+  /// No description provided for @pendingSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get pendingSync;
+
+  /// No description provided for @returnedViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned for correction'**
+  String get returnedViolations;
+
+  /// No description provided for @draftViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get draftViolations;
+
+  /// No description provided for @allMyViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'All my violations'**
+  String get allMyViolations;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @registrarSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by subscription or violation number, or scan the barcode'**
+  String get registrarSearchHint;
+
+  /// No description provided for @returnReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String returnReasonLabel(String reason);
+
+  /// No description provided for @draftStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total} · saved on device'**
+  String draftStepLabel(int step, int total);
+
+  /// No description provided for @subscriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription {number}'**
+  String subscriptionLabel(String number);
+
+  /// No description provided for @noItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get noItems;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterContractViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'Violations'**
+  String get filterContractViolations;
+
+  /// No description provided for @filterDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get filterDrafts;
+
+  /// No description provided for @filterPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get filterPaid;
+
+  /// No description provided for @kpiEncroachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Encroachments'**
+  String get kpiEncroachments;
+
+  /// No description provided for @returnedFromReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned from review'**
+  String get returnedFromReview;
+
+  /// No description provided for @completedViolations.
+  ///
+  /// In en, this message translates to:
+  /// **'My completed violations'**
+  String get completedViolations;
+
+  /// No description provided for @myViolationsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your violations by number or offender name'**
+  String get myViolationsSearchHint;
 }
 
 class _AppLocalizationsDelegate

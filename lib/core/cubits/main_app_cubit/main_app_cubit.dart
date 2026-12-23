@@ -7,7 +7,7 @@ class MainAppCubit extends Cubit<MainAppState> {
   MainAppCubit()
     : super(
         MainAppState(
-          languageCode: CacheHelper.getLanguageCode() ?? 'en',
+          languageCode: CacheHelper.getLanguageCode() ?? 'ar',
           isDarkMode: CacheHelper.getIsDarkMode() ?? false,
         ),
       );

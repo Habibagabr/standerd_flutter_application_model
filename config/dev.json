@@ -9,9 +9,9 @@
   "biometricEnabled": true,
   "appLockAfterSeconds": 5,
 
-  "signupEnabled": true,
+  "signupEnabled": false,
   "signupVerification": "otp",
-  "forgotPasswordEnabled": true,
+  "forgotPasswordEnabled": false,
   "forgotPasswordMethod": "otp",
   "otpChannels": "sms,whatsapp,email",
   "otpSmsAutofill": "userConsent",

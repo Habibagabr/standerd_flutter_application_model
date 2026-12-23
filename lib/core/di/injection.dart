@@ -11,6 +11,7 @@ import '../../features/auth/data/repository/auth_repository.dart';
 import '../../features/auth/data/sms/smart_auth_sms_retriever.dart';
 import '../../features/biometric/cubit/biometric_cubit.dart';
 import '../../features/biometric/data/biometric_vault.dart';
+import '../../shared/data/repository/registrar_violations_repository.dart';
 import '../cache/cache_helper.dart';
 import '../config/env_config.dart';
 import '../cubits/connectivity_cubit/connectivity_cubit.dart';
@@ -94,6 +95,9 @@ Future<void> setupDependencies({
   );
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepository(tokenManager: getIt(), options: getIt()),
+  );
+  getIt.registerLazySingleton<RegistrarViolationsRepository>(
+    RegistrarViolationsRepository.new,
   );
 
   // App-wide cubits

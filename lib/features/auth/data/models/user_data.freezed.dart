@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserData {
 
-@JsonKey(fromJson: _idFromJson) String get id; String get name; String get email;@JsonKey(unknownEnumValue: UserRole.unknown) UserRole get role; String? get phone;@JsonKey(name: 'avatar_url') String? get avatarUrl;
+@JsonKey(fromJson: _idFromJson) String get id; String get name; String get username; String get email;@JsonKey(unknownEnumValue: UserRole.unknown) UserRole get role; String? get phone;@JsonKey(name: 'avatar_url') String? get avatarUrl; Branch? get branch;
 /// Create a copy of UserData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $UserDataCopyWith<UserData> get copyWith => _$UserDataCopyWithImpl<UserData>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as UserData;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserData&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.branch, _this.branch) || other.branch == _this.branch));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserData;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.email,_this.role,_this.phone,_this.avatarUrl);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.username,_this.email,_this.role,_this.phone,_this.avatarUrl,_this.branch);
 }
 
 @override
 String toString() {
   final _this = this as UserData;
-  return 'UserData(id: ${_this.id}, name: ${_this.name}, email: ${_this.email}, role: ${_this.role}, phone: ${_this.phone}, avatarUrl: ${_this.avatarUrl})';
+  return 'UserData(id: ${_this.id}, name: ${_this.name}, username: ${_this.username}, email: ${_this.email}, role: ${_this.role}, phone: ${_this.phone}, avatarUrl: ${_this.avatarUrl}, branch: ${_this.branch})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $UserDataCopyWith<$Res>  {
   factory $UserDataCopyWith(UserData value, $Res Function(UserData) _then) = _$UserDataCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: _idFromJson) String id, String name, String email,@JsonKey(unknownEnumValue: UserRole.unknown) UserRole role, String? phone,@JsonKey(name: 'avatar_url') String? avatarUrl
+@JsonKey(fromJson: _idFromJson) String id, String name, String username, String email,@JsonKey(unknownEnumValue: UserRole.unknown) UserRole role, String? phone,@JsonKey(name: 'avatar_url') String? avatarUrl, Branch? branch
 });
 
 
-
+$BranchCopyWith<$Res>? get branch;
 
 }
 /// @nodoc
@@ -71,18 +71,32 @@ class _$UserDataCopyWithImpl<$Res>
 
 /// Create a copy of UserData
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? email = null,Object? role = null,Object? phone = freezed,Object? avatarUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? role = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? branch = freezed,}) {
   return _then(UserData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,branch: freezed == branch ? _self.branch : branch // ignore: cast_nullable_to_non_nullable
+as Branch?,
   ));
 }
+/// Create a copy of UserData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BranchCopyWith<$Res>? get branch {
+    if (_self.branch == null) {
+    return null;
+  }
 
+  return $BranchCopyWith<$Res>(_self.branch!, (value) {
+    return _then(_self.copyWith(branch: value));
+  });
+}
 }
 
 
@@ -164,10 +178,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String username,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl,  Branch? branch)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserData() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.avatarUrl);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.role,_that.phone,_that.avatarUrl,_that.branch);case _:
   return orElse();
 
 }
@@ -185,10 +199,10 @@ return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.ava
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String username,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl,  Branch? branch)  $default,) {final _that = this;
 switch (_that) {
 case _UserData():
-return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.avatarUrl);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.role,_that.phone,_that.avatarUrl,_that.branch);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +219,10 @@ return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.ava
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _idFromJson)  String id,  String name,  String username,  String email, @JsonKey(unknownEnumValue: UserRole.unknown)  UserRole role,  String? phone, @JsonKey(name: 'avatar_url')  String? avatarUrl,  Branch? branch)?  $default,) {final _that = this;
 switch (_that) {
 case _UserData() when $default != null:
-return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.avatarUrl);case _:
+return $default(_that.id,_that.name,_that.username,_that.email,_that.role,_that.phone,_that.avatarUrl,_that.branch);case _:
   return null;
 
 }
@@ -220,15 +234,17 @@ return $default(_that.id,_that.name,_that.email,_that.role,_that.phone,_that.ava
 @JsonSerializable()
 
 class _UserData extends UserData {
-  const _UserData({@JsonKey(fromJson: _idFromJson) required this.id, required this.name, this.email = '', @JsonKey(unknownEnumValue: UserRole.unknown) this.role = UserRole.user, this.phone, @JsonKey(name: 'avatar_url') this.avatarUrl}): super._();
+  const _UserData({@JsonKey(fromJson: _idFromJson) required this.id, required this.name, this.username = '', this.email = '', @JsonKey(unknownEnumValue: UserRole.unknown) this.role = UserRole.unknown, this.phone, @JsonKey(name: 'avatar_url') this.avatarUrl, this.branch}): super._();
   factory _UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);
 
 @override@JsonKey(fromJson: _idFromJson) final  String id;
 @override final  String name;
+@override@JsonKey() final  String username;
 @override@JsonKey() final  String email;
 @override@JsonKey(unknownEnumValue: UserRole.unknown) final  UserRole role;
 @override final  String? phone;
 @override@JsonKey(name: 'avatar_url') final  String? avatarUrl;
+@override final  Branch? branch;
 
 /// Create a copy of UserData
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserData&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.role, role) || other.role == role)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserData&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.role, role) || other.role == role)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.branch, branch) || other.branch == branch));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,email,role,phone,avatarUrl);
+    return Object.hash(runtimeType,id,name,username,email,role,phone,avatarUrl,branch);
 }
 
 @override
 String toString() {
-    return 'UserData(id: $id, name: $name, email: $email, role: $role, phone: $phone, avatarUrl: $avatarUrl)';
+    return 'UserData(id: $id, name: $name, username: $username, email: $email, role: $role, phone: $phone, avatarUrl: $avatarUrl, branch: $branch)';
 }
 
 
@@ -265,11 +281,11 @@ abstract mixin class _$UserDataCopyWith<$Res> implements $UserDataCopyWith<$Res>
   factory _$UserDataCopyWith(_UserData value, $Res Function(_UserData) _then) = __$UserDataCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: _idFromJson) String id, String name, String email,@JsonKey(unknownEnumValue: UserRole.unknown) UserRole role, String? phone,@JsonKey(name: 'avatar_url') String? avatarUrl
+@JsonKey(fromJson: _idFromJson) String id, String name, String username, String email,@JsonKey(unknownEnumValue: UserRole.unknown) UserRole role, String? phone,@JsonKey(name: 'avatar_url') String? avatarUrl, Branch? branch
 });
 
 
-
+@override $BranchCopyWith<$Res>? get branch;
 
 }
 /// @nodoc
@@ -282,19 +298,33 @@ class __$UserDataCopyWithImpl<$Res>
 
 /// Create a copy of UserData
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? email = null,Object? role = null,Object? phone = freezed,Object? avatarUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? username = null,Object? email = null,Object? role = null,Object? phone = freezed,Object? avatarUrl = freezed,Object? branch = freezed,}) {
   return _then(_UserData(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
 as UserRole,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,branch: freezed == branch ? _self.branch : branch // ignore: cast_nullable_to_non_nullable
+as Branch?,
   ));
 }
 
+/// Create a copy of UserData
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$BranchCopyWith<$Res>? get branch {
+    if (_self.branch == null) {
+    return null;
+  }
 
+  return $BranchCopyWith<$Res>(_self.branch!, (value) {
+    return _then(_self.copyWith(branch: value));
+  });
+}
 }
 
 // dart format on

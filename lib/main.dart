@@ -18,10 +18,8 @@ import 'features/auth/ui/widgets/auth_navigation_listener.dart';
 import 'features/biometric/cubit/biometric_cubit.dart';
 import 'features/biometric/ui/app_lock_gate.dart';
 import 'l10n/app_localizations.dart';
-import 'showcase/showcase.dart'; // SHOWCASE
 
 void main() {
-  installShowcase(); // SHOWCASE
   final AppErrorReporter errorReporter = AppErrorReporter();
   // Everything runs inside the guarded zone, so no error goes unreported:
   // framework errors, platform errors, async gaps and isolate errors.

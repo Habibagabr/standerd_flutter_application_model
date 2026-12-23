@@ -7,6 +7,7 @@ import '../../../../core/config/auth_config.dart';
 import '../../../../core/network/network.dart';
 import '../models/auth_contact.dart';
 import '../models/auth_options.dart';
+import '../models/branch.dart';
 import '../models/otp_channel.dart';
 import '../models/otp_session.dart';
 import '../models/signup_result.dart';
@@ -64,29 +65,86 @@ class AuthRepository {
     required String password,
     required CancelToken cancelToken,
   }) => ApiResult.guard(() async {
-    // TODO: take `ApiClient api` in the constructor (getIt<ApiClient>())
-    // and replace the demo with:
-    //
-    //   final result = await _api.post(
-    //     ApiEndpoints.login,
-    //     cancelToken: cancelToken,
-    //     data: {'username': contact.value, 'password': password},
-    //     options: Options(extra: {AuthInterceptor.skipAuth: true}),
-    //     parse: (json) => json! as Map<String, dynamic>,
-    //   );
-    //   return result.then((body) async {
-    //     await _tokenManager.saveTokens(AuthTokens.fromJson(body));
-    //     return ApiSuccess(await _loggedIn(UserData.fromJson(body['user']), contact));
-    //   });
-    //
-    // Demo: an email starting with "admin" is an admin.
+
+    const List<UserData> accounts = [
+      UserData(
+        id: '1',
+        name: 'مسجل المخالفات',
+        username: 'registrar',
+        email: 'registrar@gmail.com',
+        role: UserRole.registrar,
+        branch: Branch(id: '1', name: 'سوهاج'),
+      ),
+      UserData(
+        id: '2',
+        name: 'مراجع المخالفات',
+        username: 'reviewer',
+        email: 'reviewer@gmail.com',
+        role: UserRole.reviewer,
+        branch: Branch(id: '1', name: 'سوهاج'),
+      ),
+      UserData(
+        id: '3',
+        name: 'مسلم الإنذارات',
+        username: 'deliverer',
+        email: 'deliverer@gmail.com',
+        role: UserRole.warningDeliverer,
+        branch: Branch(id: '2', name: 'أخميم'),
+      ),
+      UserData(
+        id: '4',
+        name: 'فريق القطع',
+        username: 'cutoff',
+        email: 'cutoff@gmail.com',
+        role: UserRole.cutOffTeam,
+        branch: Branch(id: '3', name: 'طهطا'),
+      ),
+      UserData(
+        id: '5',
+        name: 'فريق الإزالة',
+        username: 'removal',
+        email: 'removal@gmail.com',
+        role: UserRole.removalTeam,
+        branch: Branch(id: '4', name: 'جرجا'),
+      ),
+      UserData(
+        id: '6',
+        name: 'القائم بالمعاينة',
+        username: 'inspector',
+        email: 'inspector@gmail.com',
+        role: UserRole.inspector,
+        branch: Branch(id: '2', name: 'أخميم'),
+      ),
+      UserData(
+        id: '7',
+        name: 'مشرف الفرع',
+        username: 'supervisor',
+        email: 'supervisor@gmail.com',
+        role: UserRole.branchSupervisor,
+        branch: Branch(id: '1', name: 'سوهاج'),
+      ),
+    ];
+
+    const String validPassword = '12345678';
+
+    final UserData? user = switch (contact) {
+      EmailContact(:final email) =>
+        accounts.where((account) => account.email == email).firstOrNull,
+      PhoneContact() => null,
+    };
+    if (user == null || password != validPassword) {
+      final RequestOptions request = RequestOptions(path: ApiEndpoints.login);
+      throw DioException(
+        requestOptions: request,
+        type: DioExceptionType.badResponse,
+        response: Response<Object?>(requestOptions: request, statusCode: 401),
+      );
+    }
+
     await _tokenManager.saveTokens(_demoTokens);
-    return _loggedIn(_demoUser(contact), contact);
+    return _loggedIn(user, contact);
   });
 
-  /// Creates the account. With `signupVerification: none` the user is
-  /// logged in at once; with `otp` a code is sent to [contact] and
-  /// [verifySignup] logs in.
   Future<ApiResult<SignupResult>> signup({
     required String name,
     required AuthContact contact,
@@ -267,14 +325,16 @@ class AuthRepository {
           id: '1',
           name: name ?? email.split('@').first,
           email: email,
-          role: email.startsWith('admin') ? UserRole.admin : UserRole.user,
+          role: UserRole.registrar,
         ),
         PhoneContact() => UserData(
           id: '1',
           name: name ?? contact.masked,
           phone: contact.value,
+          role: UserRole.registrar,
         ),
       };
+
 
   OtpSession _demoSession(OtpPurpose purpose, AuthContact contact) =>
       OtpSession(

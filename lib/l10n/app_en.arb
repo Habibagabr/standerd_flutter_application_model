@@ -332,5 +332,155 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stageDraft": "Draft",
+  "stageNotSynced": "Not synced",
+  "stageReturned": "Returned",
+  "stageInReview": "In review",
+  "stageFirstWarning": "First warning",
+  "stageSecondWarning": "Second warning",
+  "stageCutOff": "Cut-off & meter removal",
+  "stageLegalAffairs": "Legal affairs",
+  "stageReconciled": "Reconciled",
+  "stageRemoval": "Removal",
+  "taskAssigned": "Assigned",
+  "taskUnassigned": "Unassigned",
+  "taskDelivered": "Delivered",
+  "taskExecuted": "Done",
+  "taskCutOff": "Cut off",
+  "taskRemoved": "Removed",
+  "taskFailed": "Not possible",
+  "taskOverdue": "Overdue",
+  "syncPending": "Pending",
+  "syncRejected": "Rejected",
+  "syncSent": "Sent",
+  "categoryEncroachment": "Encroachment",
+  "createEncroachment":"create encroachment",
+  "createContractViolation":"create Violation",
+  "categoryContractViolation": "Violation",
+  "dueToday": "Due today",
+  "dueOverdue": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@dueOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dueRemaining": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@dueRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "navMyViolations": "My violations",
+  "navViolations": "Violations",
+  "navRequests": "Requests",
+  "navSync": "Sync",
+  "navAccount": "Account",
+  "roleRegistrar": "Violations & stealth registrar",
+  "roleReviewer": "Violations reviewer & approver",
+  "roleWarningDeliverer": "First & second warning deliverer",
+  "roleCutOffTeam": "Cut-off & meter removal team",
+  "roleRemovalTeam": "Removal team",
+  "roleInspector": "Inspector",
+  "roleBranchSupervisor": "Branch supervisor",
+  "roleScreenTag": "{role} screen",
+  "@roleScreenTag": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "wizardStep": "Step {current} of {total}: {title}",
+  "@wizardStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "draftSavedOnDevice": "Draft saved on device",
+  "capturePhoto": "Capture",
+  "done": "Done",
+  "signHere": "Sign here",
+  "clearSignature": "Clear",
+  "refuseSignature": "Refused to sign",
+  "geoLocation": "Geographic location",
+  "geoAccuracy": "accuracy ± {meters} m",
+  "@geoAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "refresh": "Refresh",
+  "appName": "Field Work App",
+  "appSubtitle": "Violations & inspections system",
+  "loginWelcome": "Log in with your work account",
+  "loginAccountsNote": "Accounts are created by the system administrator. If you don't have one, contact your supervisor.",
+  "noAppRole": "Your account has no role in the field app. Contact your supervisor.",
+  "branchName": "{name} branch",
+  "@branchName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "encroachmentSubtitle": "Water or sewage stealth connection",
+  "contractViolationTitle": "Contract terms violation",
+  "contractViolationSubtitle": "Meter, activity, connections and floors · 10 types",
+  "pendingSync": "Waiting to sync",
+  "returnedViolations": "Returned for correction",
+  "draftViolations": "Drafts",
+  "allMyViolations": "All my violations",
+  "viewAll": "View all",
+  "registrarSearchHint": "Search by subscription or violation number, or scan the barcode",
+  "returnReasonLabel": "Reason: {reason}",
+  "@returnReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "draftStepLabel": "Step {step} of {total} · saved on device",
+  "@draftStepLabel": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "subscriptionLabel": "Subscription {number}",
+  "@subscriptionLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "noItems": "Nothing here",
+  "filterAll": "All",
+  "filterContractViolations": "Violations",
+  "filterDrafts": "Drafts",
+  "filterPaid": "Paid",
+  "kpiEncroachments": "Encroachments",
+  "returnedFromReview": "Returned from review",
+  "completedViolations": "My completed violations",
+  "myViolationsSearchHint": "Search your violations by number or offender name"
 }
