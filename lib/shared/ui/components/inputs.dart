@@ -246,6 +246,7 @@ class LabeledField extends StatelessWidget {
     this.isRequired = false,
     this.tag,
     this.helper,
+    this.errorText,
   });
 
   final String label;
@@ -253,6 +254,7 @@ class LabeledField extends StatelessWidget {
   final bool isRequired;
   final Widget? tag;
   final String? helper;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -285,11 +287,13 @@ class LabeledField extends StatelessWidget {
         ),
         AppGaps.verticalSm,
         child,
-        if (helper != null) ...[
+        if (errorText ?? helper case final String note) ...[
           AppGaps.verticalXs,
           Text(
-            helper!,
-            style: AppTextStyles.bodySmall(color: colors.textSecondary),
+            note,
+            style: AppTextStyles.bodySmall(
+              color: errorText == null ? colors.textSecondary : colors.error,
+            ),
           ),
         ],
       ],

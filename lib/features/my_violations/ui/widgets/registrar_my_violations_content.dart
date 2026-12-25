@@ -35,6 +35,7 @@ class RegistrarMyViolationsContent extends StatelessWidget {
                         KpiData(
                           value: '${lists[ViolationFilter.drafts]!.length}',
                           label: tr.filterDrafts,
+                          tone: AppTone.brand,
                         ),
                         KpiData(
                           value:

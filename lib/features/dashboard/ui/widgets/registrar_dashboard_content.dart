@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../shared/ui/app_ui.dart';
@@ -41,7 +42,14 @@ class RegistrarDashboardContent extends StatelessWidget {
                     icon: Icons.water_drop_outlined,
                     title: tr.createEncroachment,
                     subtitle: tr.encroachmentSubtitle,
-                    onTap: () {},
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.recordViolation,
+                      arguments: (
+                        category: ViolationCategory.encroachment,
+                        draftId: null,
+                      ),
+                    ),
                   ),
                   AppGaps.verticalSm,
                   HomeActionCard(
@@ -49,7 +57,14 @@ class RegistrarDashboardContent extends StatelessWidget {
                     title: tr.createContractViolation,
                     subtitle: tr.contractViolationSubtitle,
                     tone: AppTone.dark,
-                    onTap: () {},
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.recordViolation,
+                      arguments: (
+                        category: ViolationCategory.contractViolation,
+                        draftId: null,
+                      ),
+                    ),
                   ),
                 ],
               ),

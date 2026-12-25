@@ -11,5 +11,6 @@ abstract final class AppRoutes {
   /// Arguments: the reset token (String) of a verified code.
   static const String newPassword = '/new-password';
 
-  // sta
+  /// Arguments: `RecordViolationArgs` (category, and the draft id to resume).
+  static const String recordViolation = '/record-violation';
 }

@@ -14,6 +14,7 @@ export 'enums/task_status.dart';
 export 'enums/violation_category.dart';
 export 'enums/violation_filter.dart';
 export 'enums/violation_stage.dart';
+export 'enums/violation_type.dart';
 
 export 'components/action_cards.dart';
 export 'components/buttons.dart';

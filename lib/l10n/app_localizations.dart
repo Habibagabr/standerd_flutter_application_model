@@ -1609,6 +1609,828 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search your violations by number or offender name'**
   String get myViolationsSearchHint;
+
+  /// No description provided for @fieldSubService.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-service'**
+  String get fieldSubService;
+
+  /// No description provided for @fieldViolationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Violation type'**
+  String get fieldViolationType;
+
+  /// No description provided for @fieldWaterReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Water violation or subscription number'**
+  String get fieldWaterReference;
+
+  /// No description provided for @fieldWaterReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or choose \"another water source\" below'**
+  String get fieldWaterReferenceHint;
+
+  /// No description provided for @fieldHasOtherWaterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Is there another water source? (hand pump)'**
+  String get fieldHasOtherWaterSource;
+
+  /// No description provided for @fieldWaterConnectionDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Water connection diameter'**
+  String get fieldWaterConnectionDiameter;
+
+  /// No description provided for @fieldSector.
+  ///
+  /// In en, this message translates to:
+  /// **'Sector'**
+  String get fieldSector;
+
+  /// No description provided for @fieldSectorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From your permissions'**
+  String get fieldSectorHint;
+
+  /// No description provided for @fieldBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get fieldBranch;
+
+  /// No description provided for @fieldBranchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the sector'**
+  String get fieldBranchHint;
+
+  /// No description provided for @fieldGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get fieldGroup;
+
+  /// No description provided for @fieldArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get fieldArea;
+
+  /// No description provided for @fieldAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the group'**
+  String get fieldAreaHint;
+
+  /// No description provided for @fieldNearestRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest route'**
+  String get fieldNearestRoute;
+
+  /// No description provided for @fieldNearestRouteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When needed'**
+  String get fieldNearestRouteHint;
+
+  /// No description provided for @fieldResidentialBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential block'**
+  String get fieldResidentialBlock;
+
+  /// No description provided for @fieldResidentialBlockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the area'**
+  String get fieldResidentialBlockHint;
+
+  /// No description provided for @fieldStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Street'**
+  String get fieldStreet;
+
+  /// No description provided for @fieldStreetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the block'**
+  String get fieldStreetHint;
+
+  /// No description provided for @fieldBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get fieldBuilding;
+
+  /// No description provided for @fieldBuildingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the street'**
+  String get fieldBuildingHint;
+
+  /// No description provided for @fieldGeoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get fieldGeoLocation;
+
+  /// No description provided for @fieldCustomerType.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer type'**
+  String get fieldCustomerType;
+
+  /// No description provided for @fieldSubscriptionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription number'**
+  String get fieldSubscriptionNumber;
+
+  /// No description provided for @fieldSubscriptionNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings the subscriber name, address and activity from billing'**
+  String get fieldSubscriptionNumberHint;
+
+  /// No description provided for @fieldOffenderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Offender full name (4 parts)'**
+  String get fieldOffenderName;
+
+  /// No description provided for @fieldOffenderNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For water stealth: at least 15 letters'**
+  String get fieldOffenderNameHint;
+
+  /// No description provided for @fieldFacilityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner / facility name'**
+  String get fieldFacilityName;
+
+  /// No description provided for @fieldAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get fieldAddress;
+
+  /// No description provided for @fieldMeterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter status'**
+  String get fieldMeterStatus;
+
+  /// No description provided for @fieldSubscriberName.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriber name'**
+  String get fieldSubscriberName;
+
+  /// No description provided for @fieldSubscriberNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from billing when you enter the subscription number'**
+  String get fieldSubscriberNameHint;
+
+  /// No description provided for @fieldBeneficiaryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary (actual offender)'**
+  String get fieldBeneficiaryName;
+
+  /// No description provided for @fieldIdentityType.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get fieldIdentityType;
+
+  /// No description provided for @fieldNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get fieldNationalId;
+
+  /// No description provided for @fieldNationalIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly 14 digits. The record cannot be completed without it'**
+  String get fieldNationalIdHint;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get fieldPhone;
+
+  /// No description provided for @fieldNeedsNationalIdInquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a national ID inquiry?'**
+  String get fieldNeedsNationalIdInquiry;
+
+  /// No description provided for @fieldIsInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in installments?'**
+  String get fieldIsInstallment;
+
+  /// No description provided for @fieldMainActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Main activity'**
+  String get fieldMainActivity;
+
+  /// No description provided for @fieldSubActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-activity'**
+  String get fieldSubActivity;
+
+  /// No description provided for @fieldSubActivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the main activity'**
+  String get fieldSubActivityHint;
+
+  /// No description provided for @fieldToActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'To activity'**
+  String get fieldToActivity;
+
+  /// No description provided for @fieldConsumptionType.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption type'**
+  String get fieldConsumptionType;
+
+  /// No description provided for @fieldConsumptionTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Required when the activity is not residential'**
+  String get fieldConsumptionTypeHint;
+
+  /// No description provided for @fieldConnectionDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection diameter'**
+  String get fieldConnectionDiameter;
+
+  /// No description provided for @fieldMainLineDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'Main line diameter'**
+  String get fieldMainLineDiameter;
+
+  /// No description provided for @fieldToDiameter.
+  ///
+  /// In en, this message translates to:
+  /// **'To diameter'**
+  String get fieldToDiameter;
+
+  /// No description provided for @fieldModificationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Modification status'**
+  String get fieldModificationStatus;
+
+  /// No description provided for @fieldMeterReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter reading'**
+  String get fieldMeterReading;
+
+  /// No description provided for @fieldBuildingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Building description'**
+  String get fieldBuildingDescription;
+
+  /// No description provided for @fieldFloorsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of floors'**
+  String get fieldFloorsCount;
+
+  /// No description provided for @fieldUnitArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (m²)'**
+  String get fieldUnitArea;
+
+  /// No description provided for @fieldViolatingFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Violating floor'**
+  String get fieldViolatingFloor;
+
+  /// No description provided for @fieldFromFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'From floor'**
+  String get fieldFromFloor;
+
+  /// No description provided for @fieldToFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'To floor'**
+  String get fieldToFloor;
+
+  /// No description provided for @fieldFromHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'From house'**
+  String get fieldFromHouse;
+
+  /// No description provided for @fieldToHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'To house'**
+  String get fieldToHouse;
+
+  /// No description provided for @fieldConsumptionDeductionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption deduction reason'**
+  String get fieldConsumptionDeductionReason;
+
+  /// No description provided for @fieldDeductionSubscriptionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter unit subscription number'**
+  String get fieldDeductionSubscriptionNumber;
+
+  /// No description provided for @fieldDeductionSubscriptionNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'With the \"meter unit exists\" reason'**
+  String get fieldDeductionSubscriptionNumberHint;
+
+  /// No description provided for @fieldWaterUsageStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Water usage start date'**
+  String get fieldWaterUsageStartDate;
+
+  /// No description provided for @fieldWaterUsageStartDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be within the last 36 months'**
+  String get fieldWaterUsageStartDateHint;
+
+  /// No description provided for @fieldConnectionRemovalDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection removal date'**
+  String get fieldConnectionRemovalDate;
+
+  /// No description provided for @fieldCollectorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector name'**
+  String get fieldCollectorName;
+
+  /// No description provided for @fieldSewageServiceStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewage service in the area'**
+  String get fieldSewageServiceStatus;
+
+  /// No description provided for @fieldBuildingsCalculatedBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Were buildings calculated before?'**
+  String get fieldBuildingsCalculatedBefore;
+
+  /// No description provided for @fieldCalculateSewageConsumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate sewage consumption?'**
+  String get fieldCalculateSewageConsumption;
+
+  /// No description provided for @fieldConstructionLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Construction equation'**
+  String get fieldConstructionLines;
+
+  /// No description provided for @fieldConstructionLinesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. One line per floor or part of the building'**
+  String get fieldConstructionLinesHint;
+
+  /// No description provided for @fieldIsCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Violation status'**
+  String get fieldIsCut;
+
+  /// No description provided for @fieldNoCutReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for not cutting'**
+  String get fieldNoCutReason;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @fieldPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Violation photos'**
+  String get fieldPhotos;
+
+  /// No description provided for @fieldPhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one photo'**
+  String get fieldPhotosHint;
+
+  /// No description provided for @fieldDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents required for this type'**
+  String get fieldDocuments;
+
+  /// No description provided for @fieldDiscovererName.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovered by'**
+  String get fieldDiscovererName;
+
+  /// No description provided for @fieldDiscovererNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The current user, automatically'**
+  String get fieldDiscovererNameHint;
+
+  /// No description provided for @fieldEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by'**
+  String get fieldEditor;
+
+  /// No description provided for @fieldEditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch recorders (judicial officer)'**
+  String get fieldEditorHint;
+
+  /// No description provided for @fieldPayerCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer body category'**
+  String get fieldPayerCategory;
+
+  /// No description provided for @fieldPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer (body)'**
+  String get fieldPayer;
+
+  /// No description provided for @fieldPayerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Depends on the category'**
+  String get fieldPayerHint;
+
+  /// No description provided for @fieldSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Offender / receiver signature'**
+  String get fieldSignature;
+
+  /// No description provided for @stepType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get stepType;
+
+  /// No description provided for @stepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get stepLocation;
+
+  /// No description provided for @stepOffender.
+  ///
+  /// In en, this message translates to:
+  /// **'Offender'**
+  String get stepOffender;
+
+  /// No description provided for @stepBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and connection'**
+  String get stepBuilding;
+
+  /// No description provided for @stepConstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Construction equation'**
+  String get stepConstructions;
+
+  /// No description provided for @stepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Violation description'**
+  String get stepDescription;
+
+  /// No description provided for @stepMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and documents'**
+  String get stepMedia;
+
+  /// No description provided for @stepDiscoverer.
+  ///
+  /// In en, this message translates to:
+  /// **'Discoverer and recorder'**
+  String get stepDiscoverer;
+
+  /// No description provided for @stepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and send'**
+  String get stepReview;
+
+  /// No description provided for @violationTypeWaterStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Water stealth connection'**
+  String get violationTypeWaterStealth;
+
+  /// No description provided for @violationTypeActivityChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract terms: activity change'**
+  String get violationTypeActivityChange;
+
+  /// No description provided for @violationTypeMeterTampering.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter tampering'**
+  String get violationTypeMeterTampering;
+
+  /// No description provided for @violationTypeMeterRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter removal'**
+  String get violationTypeMeterRemoval;
+
+  /// No description provided for @violationTypeWaterConnectionChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Water connection change without procedures'**
+  String get violationTypeWaterConnectionChange;
+
+  /// No description provided for @violationTypeNeighborHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract terms: neighbor house'**
+  String get violationTypeNeighborHouse;
+
+  /// No description provided for @violationTypeExtraFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract terms: extra floor'**
+  String get violationTypeExtraFloor;
+
+  /// No description provided for @violationTypeWaterSpraying.
+  ///
+  /// In en, this message translates to:
+  /// **'Water spraying'**
+  String get violationTypeWaterSpraying;
+
+  /// No description provided for @violationTypeSewageStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewage stealth connection'**
+  String get violationTypeSewageStealth;
+
+  /// No description provided for @violationTypeSewageConnectionChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewage connection change without procedures'**
+  String get violationTypeSewageConnectionChange;
+
+  /// No description provided for @violationTypeSewageContractTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Sewage contract terms'**
+  String get violationTypeSewageContractTerms;
+
+  /// No description provided for @violationTypeMeterRelocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter relocation'**
+  String get violationTypeMeterRelocation;
+
+  /// No description provided for @errorNationalIdLength.
+  ///
+  /// In en, this message translates to:
+  /// **'The national ID must be 14 digits.'**
+  String get errorNationalIdLength;
+
+  /// No description provided for @errorNameNotQuadruple.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the four-part name.'**
+  String get errorNameNotQuadruple;
+
+  /// No description provided for @errorNameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'For water stealth the name must be at least 15 letters.'**
+  String get errorNameTooShort;
+
+  /// No description provided for @errorInvalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone must start with 01 and have 11 digits.'**
+  String get errorInvalidPhone;
+
+  /// No description provided for @errorStartDateTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'The date must be within the last 36 months.'**
+  String get errorStartDateTooOld;
+
+  /// No description provided for @errorStartDateInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the future.'**
+  String get errorStartDateInFuture;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @isCutYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut'**
+  String get isCutYes;
+
+  /// No description provided for @isCutNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not cut'**
+  String get isCutNo;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @sendViolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendViolation;
+
+  /// No description provided for @chooseOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get chooseOption;
+
+  /// No description provided for @recordEncroachmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an encroachment'**
+  String get recordEncroachmentTitle;
+
+  /// No description provided for @recordContractViolationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a contract violation'**
+  String get recordContractViolationTitle;
+
+  /// No description provided for @fieldSubscriptionNumberPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription number'**
+  String get fieldSubscriptionNumberPlaceholder;
+
+  /// No description provided for @fieldOffenderNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Four-part name'**
+  String get fieldOffenderNamePlaceholder;
+
+  /// No description provided for @fieldNationalIdPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'14 digits'**
+  String get fieldNationalIdPlaceholder;
+
+  /// No description provided for @fieldPhonePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'01xxxxxxxxx'**
+  String get fieldPhonePlaceholder;
+
+  /// No description provided for @fieldNearestRoutePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: after [name] mosque on [name] street'**
+  String get fieldNearestRoutePlaceholder;
+
+  /// No description provided for @fieldNotesPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the violation as found on site'**
+  String get fieldNotesPlaceholder;
+
+  /// No description provided for @fieldDatePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'dd/mm/yyyy'**
+  String get fieldDatePlaceholder;
+
+  /// No description provided for @fieldViolationTypeEncroachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth type'**
+  String get fieldViolationTypeEncroachment;
+
+  /// No description provided for @violationTypeWaterStealthDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth connection on the water network'**
+  String get violationTypeWaterStealthDescription;
+
+  /// No description provided for @violationTypeSewageStealthDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth connection on the sewage network'**
+  String get violationTypeSewageStealthDescription;
+
+  /// No description provided for @sectionSewageEncroachment.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is a sewage stealth'**
+  String get sectionSewageEncroachment;
+
+  /// No description provided for @sectionSewageContract.
+  ///
+  /// In en, this message translates to:
+  /// **'If the violation is on sewage'**
+  String get sectionSewageContract;
+
+  /// No description provided for @sectionBeneficiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary and subscriber'**
+  String get sectionBeneficiary;
+
+  /// No description provided for @sectionActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get sectionActivity;
+
+  /// No description provided for @sectionConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and meter'**
+  String get sectionConnection;
+
+  /// No description provided for @sectionBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get sectionBuilding;
+
+  /// No description provided for @sectionConsumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption and calculation'**
+  String get sectionConsumption;
 }
 
 class _AppLocalizationsDelegate

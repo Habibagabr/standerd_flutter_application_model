@@ -918,4 +918,428 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get myViolationsSearchHint =>
       'ابحث في مخالفاتك برقم المخالفة أو اسم المخالف';
+
+  @override
+  String get fieldSubService => 'الخدمة الفرعية';
+
+  @override
+  String get fieldViolationType => 'نوع المخالفة';
+
+  @override
+  String get fieldWaterReference => 'رقم مخالفة المياه أو رقم الاشتراك';
+
+  @override
+  String get fieldWaterReferenceHint =>
+      'أو اختر «يوجد مصدر آخر للمياه» بالأسفل';
+
+  @override
+  String get fieldHasOtherWaterSource =>
+      'هل يوجد مصدر آخر للمياه؟ (طلمبة حبشية)';
+
+  @override
+  String get fieldWaterConnectionDiameter => 'قطر وصلة المياه';
+
+  @override
+  String get fieldSector => 'القطاع';
+
+  @override
+  String get fieldSectorHint => 'من صلاحية المستخدم';
+
+  @override
+  String get fieldBranch => 'الفرع';
+
+  @override
+  String get fieldBranchHint => 'مرتبط بالقطاع';
+
+  @override
+  String get fieldGroup => 'المجموعة';
+
+  @override
+  String get fieldArea => 'المنطقة';
+
+  @override
+  String get fieldAreaHint => 'مرتبطة بالمجموعة';
+
+  @override
+  String get fieldNearestRoute => 'أقرب خط سير';
+
+  @override
+  String get fieldNearestRouteHint => 'حسب الحاجة';
+
+  @override
+  String get fieldResidentialBlock => 'المربع السكني';
+
+  @override
+  String get fieldResidentialBlockHint => 'مرتبط بالمنطقة';
+
+  @override
+  String get fieldStreet => 'الشارع';
+
+  @override
+  String get fieldStreetHint => 'مرتبط بالمربع';
+
+  @override
+  String get fieldBuilding => 'المبنى';
+
+  @override
+  String get fieldBuildingHint => 'مرتبط بالشارع';
+
+  @override
+  String get fieldGeoLocation => 'الموقع الجغرافي';
+
+  @override
+  String get fieldCustomerType => 'نوع العميل';
+
+  @override
+  String get fieldSubscriptionNumber => 'رقم الاشتراك';
+
+  @override
+  String get fieldSubscriptionNumberHint =>
+      'يجلب اسم المشترك والعنوان والنشاط من الفوترة';
+
+  @override
+  String get fieldOffenderName => 'اسم المخالف رباعي';
+
+  @override
+  String get fieldOffenderNameHint => 'لخلسة المياه 15 حرفًا على الأقل';
+
+  @override
+  String get fieldFacilityName => 'صاحب / اسم المنشأة';
+
+  @override
+  String get fieldAddress => 'العنوان';
+
+  @override
+  String get fieldMeterStatus => 'حالة العداد';
+
+  @override
+  String get fieldSubscriberName => 'اسم المشترك';
+
+  @override
+  String get fieldSubscriberNameHint =>
+      'يُملأ من الفوترة عند إدخال رقم الاشتراك';
+
+  @override
+  String get fieldBeneficiaryName => 'اسم المستفيد (المخالف الفعلي)';
+
+  @override
+  String get fieldIdentityType => 'نوع تحقيق الشخصية';
+
+  @override
+  String get fieldNationalId => 'الرقم القومي';
+
+  @override
+  String get fieldNationalIdHint =>
+      '14 رقمًا بالضبط. لا يمكن إكمال التسجيل بدونه';
+
+  @override
+  String get fieldPhone => 'رقم الهاتف';
+
+  @override
+  String get fieldNeedsNationalIdInquiry => 'هل يحتاج إلى استعلام رقم قومي؟';
+
+  @override
+  String get fieldIsInstallment => 'هل تم التقسيط؟';
+
+  @override
+  String get fieldMainActivity => 'النشاط الرئيسي';
+
+  @override
+  String get fieldSubActivity => 'النشاط الفرعي';
+
+  @override
+  String get fieldSubActivityHint => 'مرتبط بالنشاط الرئيسي';
+
+  @override
+  String get fieldToActivity => 'إلى نشاط';
+
+  @override
+  String get fieldConsumptionType => 'نوع الاستهلاك';
+
+  @override
+  String get fieldConsumptionTypeHint => 'إجباري إذا كان النشاط غير منزلي';
+
+  @override
+  String get fieldConnectionDiameter => 'قطر الوصلة';
+
+  @override
+  String get fieldMainLineDiameter => 'قطر الخط الرئيسي';
+
+  @override
+  String get fieldToDiameter => 'إلى قطر';
+
+  @override
+  String get fieldModificationStatus => 'حالة التعديل';
+
+  @override
+  String get fieldMeterReading => 'قراءة العداد';
+
+  @override
+  String get fieldBuildingDescription => 'وصف المبنى';
+
+  @override
+  String get fieldFloorsCount => 'عدد الأدوار';
+
+  @override
+  String get fieldUnitArea => 'المساحة (م²)';
+
+  @override
+  String get fieldViolatingFloor => 'الدور (الدور المخالف)';
+
+  @override
+  String get fieldFromFloor => 'من دور';
+
+  @override
+  String get fieldToFloor => 'إلى دور';
+
+  @override
+  String get fieldFromHouse => 'من منزل';
+
+  @override
+  String get fieldToHouse => 'إلى منزل';
+
+  @override
+  String get fieldConsumptionDeductionReason => 'أسباب خصم الاستهلاك';
+
+  @override
+  String get fieldDeductionSubscriptionNumber => 'رقم اشتراك وحدة القياس';
+
+  @override
+  String get fieldDeductionSubscriptionNumberHint => 'مع سبب «وجود وحدة قياس»';
+
+  @override
+  String get fieldWaterUsageStartDate => 'تاريخ بدء استخدام المياه';
+
+  @override
+  String get fieldWaterUsageStartDateHint =>
+      'يجب أن يكون خلال آخر 36 شهرًا من تاريخ التسجيل';
+
+  @override
+  String get fieldConnectionRemovalDate => 'تاريخ إزالة الوصلة';
+
+  @override
+  String get fieldCollectorName => 'اسم المحصل';
+
+  @override
+  String get fieldSewageServiceStatus => 'حالة الصرف الصحي بالمنطقة';
+
+  @override
+  String get fieldBuildingsCalculatedBefore => 'هل تم احتساب المباني سابقًا؟';
+
+  @override
+  String get fieldCalculateSewageConsumption => 'هل يتم احتساب استهلاك صرف؟';
+
+  @override
+  String get fieldConstructionLines => 'معادلة الإنشاءات';
+
+  @override
+  String get fieldConstructionLinesHint =>
+      'اختياري. سطر لكل دور أو جزء من المبنى';
+
+  @override
+  String get fieldIsCut => 'موقف المخالفة';
+
+  @override
+  String get fieldNoCutReason => 'سبب عدم القطع';
+
+  @override
+  String get fieldNotes => 'ملاحظات';
+
+  @override
+  String get fieldPhotos => 'صور المخالفة';
+
+  @override
+  String get fieldPhotosHint => 'صورة واحدة على الأقل';
+
+  @override
+  String get fieldDocuments => 'المستندات المطلوبة لنوع المخالفة';
+
+  @override
+  String get fieldDiscovererName => 'اسم مكتشف المخالفة';
+
+  @override
+  String get fieldDiscovererNameHint => 'المستخدم الحالي تلقائيًا';
+
+  @override
+  String get fieldEditor => 'محرر المخالفة';
+
+  @override
+  String get fieldEditorHint => 'محررو الفرع (مأمور الضبط القضائي)';
+
+  @override
+  String get fieldPayerCategory => 'فئة جهة الولاية';
+
+  @override
+  String get fieldPayer => 'القائم بالسداد (جهة الولاية)';
+
+  @override
+  String get fieldPayerHint => 'مرتبط بالفئة';
+
+  @override
+  String get fieldSignature => 'توقيع المخالف / المستلم';
+
+  @override
+  String get stepType => 'النوع';
+
+  @override
+  String get stepLocation => 'الموقع';
+
+  @override
+  String get stepOffender => 'بيانات المخالف';
+
+  @override
+  String get stepBuilding => 'المبنى والوصلة';
+
+  @override
+  String get stepConstructions => 'معادلة الإنشاءات';
+
+  @override
+  String get stepDescription => 'وصف المخالفة';
+
+  @override
+  String get stepMedia => 'الصور والمستندات';
+
+  @override
+  String get stepDiscoverer => 'المكتشف والمحرر';
+
+  @override
+  String get stepReview => 'المراجعة والإرسال';
+
+  @override
+  String get violationTypeWaterStealth => 'وصلة خلسة مياه';
+
+  @override
+  String get violationTypeActivityChange => 'شروط تعاقد من نشاط لنشاط';
+
+  @override
+  String get violationTypeMeterTampering => 'تلاعب عداد';
+
+  @override
+  String get violationTypeMeterRemoval => 'رفع عداد';
+
+  @override
+  String get violationTypeWaterConnectionChange =>
+      'تعديل توصيلة مياه بدون إجراءات';
+
+  @override
+  String get violationTypeNeighborHouse => 'شروط تعاقد لمنزل مجاور';
+
+  @override
+  String get violationTypeExtraFloor => 'شروط تعاقد دور إضافي';
+
+  @override
+  String get violationTypeWaterSpraying => 'رش مياه';
+
+  @override
+  String get violationTypeSewageStealth => 'وصلة خلسة صرف صحي';
+
+  @override
+  String get violationTypeSewageConnectionChange =>
+      'تعديل توصيلة صرف بدون إجراءات';
+
+  @override
+  String get violationTypeSewageContractTerms => 'شروط تعاقد صرف صحي';
+
+  @override
+  String get violationTypeMeterRelocation => 'تغيير مكان عداد';
+
+  @override
+  String get errorNationalIdLength => 'الرقم القومي يجب أن يكون 14 رقمًا.';
+
+  @override
+  String get errorNameNotQuadruple => 'اكتب الاسم رباعيًا.';
+
+  @override
+  String get errorNameTooShort =>
+      'اسم المخالف في خلسة المياه 15 حرفًا على الأقل.';
+
+  @override
+  String get errorInvalidPhone => 'رقم الهاتف يبدأ بـ 01 ويتكون من 11 رقمًا.';
+
+  @override
+  String get errorStartDateTooOld => 'التاريخ يجب أن يكون خلال آخر 36 شهرًا.';
+
+  @override
+  String get errorStartDateInFuture => 'لا يمكن أن يكون التاريخ في المستقبل.';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get isCutYes => 'تم القطع';
+
+  @override
+  String get isCutNo => 'لم يتم القطع';
+
+  @override
+  String get previous => 'السابق';
+
+  @override
+  String get sendViolation => 'إرسال';
+
+  @override
+  String get chooseOption => 'اختر';
+
+  @override
+  String get recordEncroachmentTitle => 'تسجيل تعدي (خلسة)';
+
+  @override
+  String get recordContractViolationTitle => 'تسجيل مخالفة شروط تعاقد';
+
+  @override
+  String get fieldSubscriptionNumberPlaceholder => 'رقم الاشتراك';
+
+  @override
+  String get fieldOffenderNamePlaceholder => 'الاسم رباعي';
+
+  @override
+  String get fieldNationalIdPlaceholder => '14 رقم';
+
+  @override
+  String get fieldPhonePlaceholder => '01xxxxxxxxx';
+
+  @override
+  String get fieldNearestRoutePlaceholder =>
+      'مثال: بعد مسجد [الاسم] على شارع [الاسم]';
+
+  @override
+  String get fieldNotesPlaceholder => 'وصف المخالفة كما في الموقع';
+
+  @override
+  String get fieldDatePlaceholder => 'يوم/شهر/سنة';
+
+  @override
+  String get fieldViolationTypeEncroachment => 'نوع الخلسة';
+
+  @override
+  String get violationTypeWaterStealthDescription =>
+      'وصلة خلسة على شبكة المياه';
+
+  @override
+  String get violationTypeSewageStealthDescription =>
+      'وصلة خلسة على شبكة الصرف الصحي';
+
+  @override
+  String get sectionSewageEncroachment => 'إذا كانت خلسة صرف صحي';
+
+  @override
+  String get sectionSewageContract => 'إذا كانت المخالفة على الصرف';
+
+  @override
+  String get sectionBeneficiary => 'المستفيد والمشترك';
+
+  @override
+  String get sectionActivity => 'النشاط';
+
+  @override
+  String get sectionConnection => 'الوصلة والعداد';
+
+  @override
+  String get sectionBuilding => 'المبنى';
+
+  @override
+  String get sectionConsumption => 'الاستهلاك والحساب';
 }

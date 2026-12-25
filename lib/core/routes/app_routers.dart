@@ -9,6 +9,7 @@ import '../../features/auth/ui/screens/otp_screen.dart';
 import '../../features/auth/ui/screens/signup_screen.dart';
 import '../../features/home/ui/screens/home_screen.dart';
 import '../../features/onboarding/ui/screens/onboarding_screen.dart';
+import '../../features/record_violation/ui/screens/record_violation_screen.dart';
 import '../../features/auth/cubit/auth_cubit.dart';
 import '../cache/cache_helper.dart';
 import '../di/injection.dart';
@@ -66,6 +67,9 @@ abstract final class AppRouter {
       ),
       AppRoutes.newPassword => (_) => NewPasswordScreen(
         resetToken: settings.arguments! as String,
+      ),
+      AppRoutes.recordViolation => (_) => RecordViolationScreen(
+        args: settings.arguments! as RecordViolationArgs,
       ),
       _ => (_) => const HomeScreen(),
     };

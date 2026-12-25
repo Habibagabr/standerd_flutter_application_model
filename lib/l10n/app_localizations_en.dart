@@ -912,4 +912,434 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myViolationsSearchHint =>
       'Search your violations by number or offender name';
+
+  @override
+  String get fieldSubService => 'Sub-service';
+
+  @override
+  String get fieldViolationType => 'Violation type';
+
+  @override
+  String get fieldWaterReference => 'Water violation or subscription number';
+
+  @override
+  String get fieldWaterReferenceHint =>
+      'Or choose \"another water source\" below';
+
+  @override
+  String get fieldHasOtherWaterSource =>
+      'Is there another water source? (hand pump)';
+
+  @override
+  String get fieldWaterConnectionDiameter => 'Water connection diameter';
+
+  @override
+  String get fieldSector => 'Sector';
+
+  @override
+  String get fieldSectorHint => 'From your permissions';
+
+  @override
+  String get fieldBranch => 'Branch';
+
+  @override
+  String get fieldBranchHint => 'Depends on the sector';
+
+  @override
+  String get fieldGroup => 'Group';
+
+  @override
+  String get fieldArea => 'Area';
+
+  @override
+  String get fieldAreaHint => 'Depends on the group';
+
+  @override
+  String get fieldNearestRoute => 'Nearest route';
+
+  @override
+  String get fieldNearestRouteHint => 'When needed';
+
+  @override
+  String get fieldResidentialBlock => 'Residential block';
+
+  @override
+  String get fieldResidentialBlockHint => 'Depends on the area';
+
+  @override
+  String get fieldStreet => 'Street';
+
+  @override
+  String get fieldStreetHint => 'Depends on the block';
+
+  @override
+  String get fieldBuilding => 'Building';
+
+  @override
+  String get fieldBuildingHint => 'Depends on the street';
+
+  @override
+  String get fieldGeoLocation => 'Location';
+
+  @override
+  String get fieldCustomerType => 'Customer type';
+
+  @override
+  String get fieldSubscriptionNumber => 'Subscription number';
+
+  @override
+  String get fieldSubscriptionNumberHint =>
+      'Brings the subscriber name, address and activity from billing';
+
+  @override
+  String get fieldOffenderName => 'Offender full name (4 parts)';
+
+  @override
+  String get fieldOffenderNameHint => 'For water stealth: at least 15 letters';
+
+  @override
+  String get fieldFacilityName => 'Owner / facility name';
+
+  @override
+  String get fieldAddress => 'Address';
+
+  @override
+  String get fieldMeterStatus => 'Meter status';
+
+  @override
+  String get fieldSubscriberName => 'Subscriber name';
+
+  @override
+  String get fieldSubscriberNameHint =>
+      'Filled from billing when you enter the subscription number';
+
+  @override
+  String get fieldBeneficiaryName => 'Beneficiary (actual offender)';
+
+  @override
+  String get fieldIdentityType => 'ID type';
+
+  @override
+  String get fieldNationalId => 'National ID';
+
+  @override
+  String get fieldNationalIdHint =>
+      'Exactly 14 digits. The record cannot be completed without it';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get fieldNeedsNationalIdInquiry => 'Needs a national ID inquiry?';
+
+  @override
+  String get fieldIsInstallment => 'Paid in installments?';
+
+  @override
+  String get fieldMainActivity => 'Main activity';
+
+  @override
+  String get fieldSubActivity => 'Sub-activity';
+
+  @override
+  String get fieldSubActivityHint => 'Depends on the main activity';
+
+  @override
+  String get fieldToActivity => 'To activity';
+
+  @override
+  String get fieldConsumptionType => 'Consumption type';
+
+  @override
+  String get fieldConsumptionTypeHint =>
+      'Required when the activity is not residential';
+
+  @override
+  String get fieldConnectionDiameter => 'Connection diameter';
+
+  @override
+  String get fieldMainLineDiameter => 'Main line diameter';
+
+  @override
+  String get fieldToDiameter => 'To diameter';
+
+  @override
+  String get fieldModificationStatus => 'Modification status';
+
+  @override
+  String get fieldMeterReading => 'Meter reading';
+
+  @override
+  String get fieldBuildingDescription => 'Building description';
+
+  @override
+  String get fieldFloorsCount => 'Number of floors';
+
+  @override
+  String get fieldUnitArea => 'Area (m²)';
+
+  @override
+  String get fieldViolatingFloor => 'Violating floor';
+
+  @override
+  String get fieldFromFloor => 'From floor';
+
+  @override
+  String get fieldToFloor => 'To floor';
+
+  @override
+  String get fieldFromHouse => 'From house';
+
+  @override
+  String get fieldToHouse => 'To house';
+
+  @override
+  String get fieldConsumptionDeductionReason => 'Consumption deduction reason';
+
+  @override
+  String get fieldDeductionSubscriptionNumber =>
+      'Meter unit subscription number';
+
+  @override
+  String get fieldDeductionSubscriptionNumberHint =>
+      'With the \"meter unit exists\" reason';
+
+  @override
+  String get fieldWaterUsageStartDate => 'Water usage start date';
+
+  @override
+  String get fieldWaterUsageStartDateHint =>
+      'Must be within the last 36 months';
+
+  @override
+  String get fieldConnectionRemovalDate => 'Connection removal date';
+
+  @override
+  String get fieldCollectorName => 'Collector name';
+
+  @override
+  String get fieldSewageServiceStatus => 'Sewage service in the area';
+
+  @override
+  String get fieldBuildingsCalculatedBefore =>
+      'Were buildings calculated before?';
+
+  @override
+  String get fieldCalculateSewageConsumption => 'Calculate sewage consumption?';
+
+  @override
+  String get fieldConstructionLines => 'Construction equation';
+
+  @override
+  String get fieldConstructionLinesHint =>
+      'Optional. One line per floor or part of the building';
+
+  @override
+  String get fieldIsCut => 'Violation status';
+
+  @override
+  String get fieldNoCutReason => 'Reason for not cutting';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get fieldPhotos => 'Violation photos';
+
+  @override
+  String get fieldPhotosHint => 'At least one photo';
+
+  @override
+  String get fieldDocuments => 'Documents required for this type';
+
+  @override
+  String get fieldDiscovererName => 'Discovered by';
+
+  @override
+  String get fieldDiscovererNameHint => 'The current user, automatically';
+
+  @override
+  String get fieldEditor => 'Recorded by';
+
+  @override
+  String get fieldEditorHint => 'Branch recorders (judicial officer)';
+
+  @override
+  String get fieldPayerCategory => 'Payer body category';
+
+  @override
+  String get fieldPayer => 'Payer (body)';
+
+  @override
+  String get fieldPayerHint => 'Depends on the category';
+
+  @override
+  String get fieldSignature => 'Offender / receiver signature';
+
+  @override
+  String get stepType => 'Type';
+
+  @override
+  String get stepLocation => 'Location';
+
+  @override
+  String get stepOffender => 'Offender';
+
+  @override
+  String get stepBuilding => 'Building and connection';
+
+  @override
+  String get stepConstructions => 'Construction equation';
+
+  @override
+  String get stepDescription => 'Violation description';
+
+  @override
+  String get stepMedia => 'Photos and documents';
+
+  @override
+  String get stepDiscoverer => 'Discoverer and recorder';
+
+  @override
+  String get stepReview => 'Review and send';
+
+  @override
+  String get violationTypeWaterStealth => 'Water stealth connection';
+
+  @override
+  String get violationTypeActivityChange => 'Contract terms: activity change';
+
+  @override
+  String get violationTypeMeterTampering => 'Meter tampering';
+
+  @override
+  String get violationTypeMeterRemoval => 'Meter removal';
+
+  @override
+  String get violationTypeWaterConnectionChange =>
+      'Water connection change without procedures';
+
+  @override
+  String get violationTypeNeighborHouse => 'Contract terms: neighbor house';
+
+  @override
+  String get violationTypeExtraFloor => 'Contract terms: extra floor';
+
+  @override
+  String get violationTypeWaterSpraying => 'Water spraying';
+
+  @override
+  String get violationTypeSewageStealth => 'Sewage stealth connection';
+
+  @override
+  String get violationTypeSewageConnectionChange =>
+      'Sewage connection change without procedures';
+
+  @override
+  String get violationTypeSewageContractTerms => 'Sewage contract terms';
+
+  @override
+  String get violationTypeMeterRelocation => 'Meter relocation';
+
+  @override
+  String get errorNationalIdLength => 'The national ID must be 14 digits.';
+
+  @override
+  String get errorNameNotQuadruple => 'Enter the four-part name.';
+
+  @override
+  String get errorNameTooShort =>
+      'For water stealth the name must be at least 15 letters.';
+
+  @override
+  String get errorInvalidPhone =>
+      'The phone must start with 01 and have 11 digits.';
+
+  @override
+  String get errorStartDateTooOld =>
+      'The date must be within the last 36 months.';
+
+  @override
+  String get errorStartDateInFuture => 'The date cannot be in the future.';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get isCutYes => 'Cut';
+
+  @override
+  String get isCutNo => 'Not cut';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get sendViolation => 'Send';
+
+  @override
+  String get chooseOption => 'Choose';
+
+  @override
+  String get recordEncroachmentTitle => 'Record an encroachment';
+
+  @override
+  String get recordContractViolationTitle => 'Record a contract violation';
+
+  @override
+  String get fieldSubscriptionNumberPlaceholder => 'Subscription number';
+
+  @override
+  String get fieldOffenderNamePlaceholder => 'Four-part name';
+
+  @override
+  String get fieldNationalIdPlaceholder => '14 digits';
+
+  @override
+  String get fieldPhonePlaceholder => '01xxxxxxxxx';
+
+  @override
+  String get fieldNearestRoutePlaceholder =>
+      'Example: after [name] mosque on [name] street';
+
+  @override
+  String get fieldNotesPlaceholder => 'Describe the violation as found on site';
+
+  @override
+  String get fieldDatePlaceholder => 'dd/mm/yyyy';
+
+  @override
+  String get fieldViolationTypeEncroachment => 'Stealth type';
+
+  @override
+  String get violationTypeWaterStealthDescription =>
+      'Stealth connection on the water network';
+
+  @override
+  String get violationTypeSewageStealthDescription =>
+      'Stealth connection on the sewage network';
+
+  @override
+  String get sectionSewageEncroachment => 'If it is a sewage stealth';
+
+  @override
+  String get sectionSewageContract => 'If the violation is on sewage';
+
+  @override
+  String get sectionBeneficiary => 'Beneficiary and subscriber';
+
+  @override
+  String get sectionActivity => 'Activity';
+
+  @override
+  String get sectionConnection => 'Connection and meter';
+
+  @override
+  String get sectionBuilding => 'Building';
+
+  @override
+  String get sectionConsumption => 'Consumption and calculation';
 }

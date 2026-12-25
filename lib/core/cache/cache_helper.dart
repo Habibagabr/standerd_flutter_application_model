@@ -14,6 +14,8 @@ abstract final class CacheKeys {
   /// the biometric vault).
   static const String biometricEnabled = 'biometric_enabled';
 
+  static const String codings = 'codings';
+
   static const Set<String> allowList = {
     languageCode,
     isDarkMode,
@@ -21,6 +23,7 @@ abstract final class CacheKeys {
     userData,
     lastContacts,
     biometricEnabled,
+    codings,
   };
 }
 
@@ -73,6 +76,11 @@ abstract final class CacheHelper {
 
   static Future<void> setLastContacts(String json) =>
       _prefs.setString(CacheKeys.lastContacts, json);
+
+  static String? getCodings() => _prefs.getString(CacheKeys.codings);
+
+  static Future<void> setCodings(String json) =>
+      _prefs.setString(CacheKeys.codings, json);
 
   /// Removes every saved setting.
   static Future<void> clear() => _prefs.clear();

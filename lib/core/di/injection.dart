@@ -11,6 +11,11 @@ import '../../features/auth/data/repository/auth_repository.dart';
 import '../../features/auth/data/sms/smart_auth_sms_retriever.dart';
 import '../../features/biometric/cubit/biometric_cubit.dart';
 import '../../features/biometric/data/biometric_vault.dart';
+import '../../features/record_violation/data/repository/codings_repository.dart';
+import '../../features/record_violation/data/repository/drafts_repository.dart';
+import '../../features/record_violation/data/repository/location_repository.dart';
+import '../../features/record_violation/data/sources/codings_local_source.dart';
+import '../../features/record_violation/data/sources/codings_remote_source.dart';
 import '../../shared/data/repository/registrar_violations_repository.dart';
 import '../cache/cache_helper.dart';
 import '../config/env_config.dart';
@@ -98,6 +103,13 @@ Future<void> setupDependencies({
   );
   getIt.registerLazySingleton<RegistrarViolationsRepository>(
     RegistrarViolationsRepository.new,
+  );
+  getIt.registerLazySingleton<DraftsRepository>(DraftsRepository.new);
+  getIt.registerLazySingleton<LocationRepository>(LocationRepository.new);
+  getIt.registerLazySingleton<CodingsRemoteSource>(CodingsRemoteSource.new);
+  getIt.registerLazySingleton<CodingsLocalSource>(CodingsLocalSource.new);
+  getIt.registerLazySingleton<CodingsRepository>(
+    () => CodingsRepository(remote: getIt(), local: getIt()),
   );
 
   // App-wide cubits

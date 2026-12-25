@@ -167,7 +167,7 @@ class _BackButton extends StatelessWidget {
           // Points to the start side: right in Arabic, left in English.
           child: Icon(
             Directionality.of(context) == TextDirection.rtl
-                ? Icons.chevron_right_rounded
+                ? Icons.chevron_left_rounded
                 : Icons.chevron_left_rounded,
             color: AppPalette.white,
             semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
@@ -178,8 +178,6 @@ class _BackButton extends StatelessWidget {
   }
 }
 
-/// The step bar of the 9-step recording wizard:
-/// "الخطوة 2 من 9: الموقع ........ مسودة محفوظة على الجهاز" + segments.
 class WizardProgressHeader extends StatelessWidget {
   const WizardProgressHeader({
     super.key,
